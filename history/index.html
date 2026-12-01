@@ -2,6 +2,8 @@
 <html lang="ko">
 <head><meta name="robots" content="noindex">
 <meta charset="utf-8">
+<meta property="og:title" content="한국사 순서 퀴즈 · 한국사2 기말 대비">
+<meta property="og:description" content="사건 카드를 일어난 순서대로 배열하는 30문제 · 100점. 다 풀면 약한 시대와 문제 유형을 알려 줘.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#001c64">
 <title>한국사 순서 퀴즈</title>
@@ -85,7 +87,7 @@ function home() {
     (session ? button(report ? '지난 결과 보기' : '이어 풀기', 'resume', 'class="primary"') : '') +
     button(session ? '새로 시작' : '퀴즈 시작', 'start', session ? '' : 'class="primary"') +
     '</div><p class="muted status" id="status" role="status">' +
-    (offline ? '오프라인 판이야. 온라인 판에서 공유 랭킹을 이용할 수 있어.' : '닉네임은 결과를 랭킹에 올릴 때만 필요해.') +
+    (offline ? '풀던 문제는 이 기기에 저장돼. 다 풀면 점수와 약한 부분을 알려 줘.' : '닉네임은 결과를 랭킹에 올릴 때만 필요해.') +
     '</p></div><aside class="facts"><strong>30문제 · 100점</strong><p>난이도 1~5 · 문항당 1~5점</p><div class="rail"><p>1910년대 일제 통치와 독립운동</p><p>광복과 정부 수립</p><p>6·25 전쟁과 4·19 전후</p></div><p>해냄에듀 한국사2 · 학교 학습지 범위</p></aside></section>';
 }
 function question(focus) {
@@ -130,7 +132,7 @@ function results() {
   const weakest = (rows) => [...rows].filter(row => row.earned < row.max)
     .sort((a,b) => a.earned / a.max - b.earned / b.max || (b.max-b.earned)-(a.max-a.earned))[0];
   const area = weakest(report.areas), type = weakest(report.types);
-  const form = offline ? '<p class="muted">오프라인 판이야. 점수는 이 브라우저에 저장돼.</p>' : rankSaved ?
+  const form = offline ? '<p class="muted">점수는 이 기기에만 저장돼. 친구한테 링크를 보내서 같이 풀어 봐.</p>' : rankSaved ?
     '<p class="callout">공유 랭킹에 기록했어.</p>' :
     '<form id="rankForm" class="rankForm stack"><label>공개 랭킹 닉네임<input name="nickname" required minlength="2" maxlength="14" placeholder="예: 연표탐험가"></label><span class="muted">닉네임·점수·풀이 시간이 다른 참가자에게 표시돼.</span><button class="primary">랭킹에 기록</button></form>';
   app.innerHTML = '<section class="panel stack"><div><p class="eyebrow">채점 결과</p><p class="score">' + report.score + '<span class="muted"> / 100점</span></p><p>' + report.correct + '/30문제 정답 · ' + elapsed(report.elapsed) +
@@ -244,10 +246,10 @@ app.addEventListener('submit', async event => {
 document.querySelector('#rankOpen').hidden = offline;
 document.querySelector('#rankOpen').addEventListener('click', () => operate('rank'));
 const share = document.querySelector('#share');
-share.hidden = offline;
+share.hidden = false;
 share.addEventListener('click', async () => {
-  try { await navigator.clipboard.writeText(location.origin + '/'); share.textContent = '복사됨'; setTimeout(() => { share.textContent = '링크 복사'; },1800); }
-  catch { window.prompt('공유할 링크',location.origin + '/'); }
+  try { await navigator.clipboard.writeText(location.origin + location.pathname); share.textContent = '복사됨'; setTimeout(() => { share.textContent = '링크 복사'; },1800); }
+  catch { window.prompt('공유할 링크',location.origin + location.pathname); }
 });
 render();</script>
 </body>
