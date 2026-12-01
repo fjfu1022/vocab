@@ -1184,6 +1184,76 @@ setInterval(() => { if (clockRunning()) { clockSync(); saveTime(); } clockPaint(
 render();
 </script>
 <script>(function(){
+  var CK='cal.cfg.v1', SK='vocab.sync.v1';
+  function get(k,d){ try{ var v=JSON.parse(localStorage.getItem(k)); return v==null?d:v; }catch(e){ return d; } }
+  function put(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
+  (function(){ var m=/[#&]c=([^&]+)/.exec(location.hash); if(!m) return;
+    try{ var c=JSON.parse(decodeURIComponent(escape(atob(decodeURIComponent(m[1]).replace(/-/g,'+').replace(/_/g,'/')))));
+      if(c.u&&c.k&&/^https:\/\/script\.google\.com\//.test(c.u)) put(CK,{url:c.u,key:c.k}); }catch(e){}
+    history.replaceState(null,'',location.pathname+location.search); })();
+  var st=get(SK,null)||{}; st.sent=st.sent||{}; st.since=st.since||0;
+  if(!st.dev){ st.dev=get('cal.dev.v1',null)||('dev-'+Math.random().toString(36).slice(2,8)); }
+  function save(){ put(SK,st); }
+  var busy=false, t=0;
+  function mem(){ return (typeof memory!=='undefined'&&memory)||null; }
+  function tl(){ return (typeof timeLog!=='undefined'&&timeLog)||null; }
+  function apply(recs){
+    var M=mem(), T=tl(), chM=false, chT=false;
+    recs.forEach(function(r){
+      if(r.device===st.dev||!r.data) return;
+      if(r.kind==='vocab'&&M){
+        var i=r.id.indexOf('|'); if(i<0) return;
+        var mode=r.id.slice(0,i), id=r.id.slice(i+1), s=r.data.s, ev=r.data.ev||[];
+        M.byMode=M.byMode||{}; M.byMode[mode]=M.byMode[mode]||{}; M.events=M.events||{}; M.events[mode]=M.events[mode]||{};
+        var a=M.byMode[mode][id];
+        if(s&&(!a||(a.at||0)<(s.at||0))){ M.byMode[mode][id]=s; st.sent[r.id]=s.at; chM=true; }
+        var seen={}, all=(M.events[mode][id]||[]).concat(ev).filter(function(e){ if(!e||seen[e.at]) return false; seen[e.at]=1; return true; });
+        if(all.length!==(M.events[mode][id]||[]).length){ M.events[mode][id]=all.sort(function(x,y){return x.at-y.at}); chM=true; }
+      } else if(r.kind==='vocabtime'&&T){
+        var k=Number(r.id); st.sent['t'+k]=1;
+        if(!T.sessions.some(function(x){return x.startedAt===k})){ T.sessions.push(r.data); chT=true; }
+      }
+    });
+    if(chM){ saveMemory(); }
+    if(chT){ T.sessions.sort(function(a,b){return b.startedAt-a.startedAt}); T.sessions=T.sessions.slice(0,50); saveTime(); }
+    if((chM||chT)&&typeof view!=='undefined'&&view!=='study'){ try{ render(); }catch(e){} }
+  }
+  function outbox(){
+    var M=mem(), T=tl(), out=[];
+    if(M&&M.byMode) Object.keys(M.byMode).forEach(function(mode){ Object.keys(M.byMode[mode]).forEach(function(id){
+      var s=M.byMode[mode][id], k=mode+'|'+id;
+      if(s&&s.at&&!(st.sent[k]>=s.at)) out.push({kind:'vocab',id:k,data:{s:s,ev:((M.events||{})[mode]||{})[id]||[]},updated:s.at,deleted:false,device:st.dev});
+    }); });
+    if(T) T.sessions.forEach(function(x){ if(x&&x.startedAt&&!st.sent['t'+x.startedAt])
+      out.push({kind:'vocabtime',id:String(x.startedAt),data:x,updated:x.finishedAt||x.startedAt,deleted:false,device:st.dev}); });
+    return out;
+  }
+  async function sync(){
+    var c=get(CK,null); if(!c||!c.url||!c.key||busy||!navigator.onLine) return;
+    busy=true;
+    try{
+      var r=await fetch(c.url+(c.url.indexOf('?')<0?'?':'&')+'key='+encodeURIComponent(c.key)+'&since='+Math.max(0,st.since-60000));
+      var j=await r.json(); if(!j.ok) throw Error(j.error||'받기 실패');
+      apply((j.records||[]).filter(function(x){return x.kind==='vocab'||x.kind==='vocabtime'}));
+      st.since=j.now||st.since; save();
+      var out=outbox();
+      for(var i=0;i<out.length;i+=300){
+        var ch=out.slice(i,i+300);
+        var p=await fetch(c.url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({key:c.key,records:ch})});
+        var q=await p.json(); if(!q.ok) throw Error(q.error||'올리기 실패');
+        ch.forEach(function(x){ if(x.kind==='vocab') st.sent[x.id]=x.updated; else st.sent['t'+x.id]=1; }); save();
+      }
+    }catch(e){ console.warn('단어장 동기화', e); }
+    busy=false;
+  }
+  window.vocabSync=sync;
+  function soon(){ clearTimeout(t); t=setTimeout(sync,3000); }
+  if(typeof recordMemory==='function'){ var rm=recordMemory; recordMemory=function(){ var v=rm.apply(this,arguments); soon(); return v; }; }
+  setTimeout(sync,1500); setInterval(sync,60000);
+  document.addEventListener('visibilitychange',function(){ sync(); });
+  window.addEventListener('online',sync);
+})();</script>
+<script>(function(){
   if(window.name!=='vocabApp') return;
   var K='vocab-window-v1';
   try{ var g=JSON.parse(localStorage.getItem(K)); if(g&&g.w>=320&&g.h>=400){ window.resizeTo(g.w,g.h); window.moveTo(g.x,g.y);
