@@ -50,6 +50,7 @@ main{padding:12px 12px 0;flex:1}
 .it.todo{background:#fff;box-shadow:inset 0 0 0 1px var(--line)}
 .it.done .tt{text-decoration:line-through;color:var(--t4)}
 .it.hl{box-shadow:inset 3px 0 0 var(--warn)}
+.it [data-edit]{cursor:pointer}
 .chk{width:22px;height:22px;flex:none;accent-color:var(--brand);margin:0}
 .del{width:30px;height:30px;flex:none;border-radius:8px;color:var(--t4);display:grid;place-items:center;margin:-4px -4px -4px 0}
 .del:hover,.del:active{background:rgba(0,0,0,.06);color:var(--t2)}
@@ -176,7 +177,7 @@ nav.tabs button:hover{color:var(--t2)}
     <!-- 추가 -->
     <section id="vAdd" class="hidden">
       <div class="card">
-        <h2>추가</h2>
+        <h2 id="aHead">추가</h2>
         <div class="seg" role="group" aria-label="종류">
           <button data-kind="event" aria-pressed="true">일정</button>
           <button data-kind="todo" aria-pressed="false">할 일</button>
@@ -363,7 +364,7 @@ function drawDay(){
     const todo = e.kind === 'todo';
     return `<div class="it${todo ? ' todo' : ''}${e.done ? ' done' : ''}${e.mark === 'hl' && !evCss(e) ? ' hl' : ''}" style="${todo ? '' : evCss(e)}">
       ${todo ? `<input type="checkbox" class="chk" data-done="${esc(e.id)}" ${e.done ? 'checked' : ''} aria-label="완료">` : ''}
-      <div class="tm">${esc(tm)}</div><div class="tt">${esc(e.title)}</div>
+      <div class="tm" data-edit="${esc(e.id)}">${esc(tm)}</div><div class="tt" data-edit="${esc(e.id)}">${esc(e.title)}</div>
       <button class="del" data-del="${esc(e.id)}" aria-label="지우기" title="지우기"><svg class="icon"><use href="#i-x"/></svg></button></div>`;
   }).join('') : '<div class="empty">이 날은 일정이 없어. 아래 「추가」에서 넣을 수 있어.</div>';
   const [s, t] = studyOn(D);
@@ -446,10 +447,12 @@ document.addEventListener('click', e => {
     if (!confirm(ev.repeat ? `「${ev.title}」은 반복 일정이야. 반복 전체를 지울까?` : `「${ev.title}」을 지울까?`)) return;
     delete SCHED[ev.id]; queue('schedule', ev.id, null, true); render(); return;
   }
+  const ed = e.target.closest('[data-edit]');
+  if (ed && SCHED[ed.dataset.edit]){ startEdit(SCHED[ed.dataset.edit]); return; }
   const dc = e.target.closest('button[data-day]');
   if (dc){ ui.day = dc.dataset.day; show('vDay'); return; }
   const tb = e.target.closest('nav.tabs button');
-  if (tb) show(tb.dataset.v);
+  if (tb){ if (tb.dataset.v === 'vAdd') endEdit(); show(tb.dataset.v); }
 });
 document.addEventListener('change', e => {
   const c = e.target.closest('input[data-done]');
@@ -473,11 +476,38 @@ const shiftMonth = n => { const [y, m] = ui.month.split('-').map(Number), d = ne
 $('#mPrev').onclick = () => shiftMonth(-1);
 $('#mNext').onclick = () => shiftMonth(1);
 $('#mToday').onclick = () => { ui.month = calToday().slice(0, 7); drawMonth(); };
+/* 일정 고치기 (2026-12-01 윤상사 「한 쪽 바꾸면 다른 쪽 바뀌게, 싹 다 맞춰」): 오늘 목록에서 시간·이름을 누르면 추가 칸이 고치기 칸으로 바뀐다.
+   노트북에서 붙인 색·강조·반복·완료 표시는 그대로 두고 날짜·시간·이름·종류만 바꾼다. 반복 일정은 날짜를 못 바꾸고 시리즈 전체가 바뀐다 */
+let editId = null;
+const setKind = k => { addKind = k; $$('[data-kind]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.kind === k))); };
+function startEdit(ev){
+  editId = ev.id; setKind(ev.kind === 'todo' ? 'todo' : 'event');
+  $('#aDate').value = ev.date; $('#aDate').disabled = !!ev.repeat;
+  $('#aTime').value = ev.time || ''; $('#aEnd').value = ev.end || ''; $('#aTitle').value = ev.title || '';
+  $('#aHead').textContent = '고치기'; $('#aSave').textContent = '고친 내용 저장';
+  $('#aMsg').textContent = ev.repeat ? '반복 일정이라 날짜는 못 바꿔. 시간·이름을 바꾸면 반복 전체가 바뀌어. 그만두려면 아래 「추가」 탭을 눌러.' : '노트북 달력에도 바로 바뀌어. 그만두려면 아래 「추가」 탭을 눌러.';
+  show('vAdd');
+}
+function endEdit(){
+  editId = null; $('#aDate').disabled = false; $('#aHead').textContent = '추가'; $('#aSave').textContent = '달력에 넣기';
+  $('#aTitle').value = ''; $('#aTime').value = ''; $('#aEnd').value = ''; setKind('event');
+  $('#aMsg').textContent = '새벽 0~4시에 시작하는 일정은 앞날 목록 맨 뒤에 보여. 날짜는 실제 날짜로 넣어.';
+}
 $('#aSave').onclick = () => {
   const date = $('#aDate').value, time = $('#aTime').value, end = $('#aEnd').value, title = $('#aTitle').value.trim();
   if (!date || !title){ $('#aMsg').textContent = '날짜와 이름을 넣어 줘.'; return; }
   if (end && !time){ $('#aMsg').textContent = '끝 시각을 넣으려면 시작 시각도 넣어 줘.'; return; }
   if (end && end === time){ $('#aMsg').textContent = '시작과 끝이 같아. 끝 시각을 바꿔 줘.'; return; }
+  if (editId && SCHED[editId]){
+    const ev = SCHED[editId];
+    if (!ev.repeat) ev.date = date;
+    ev.time = time || ''; ev.title = title.slice(0, 200);
+    if (end) ev.end = end; else delete ev.end;
+    if (addKind === 'todo') ev.kind = 'todo'; else delete ev.kind;
+    queue('schedule', ev.id, ev); endEdit();
+    const m0 = toMin(ev.time); ui.day = m0 != null && m0 < DAY_CUT ? addDays(ev.date, -1) : (ev.repeat ? ui.day : ev.date);
+    show('vDay'); return;
+  }
   const item = {id: newId(), date, time: time || '', title: title.slice(0, 200)};
   if (end) item.end = end;                                /* 끝 < 시작 = 자정 넘김 */
   if (addKind === 'todo') item.kind = 'todo';
