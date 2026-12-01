@@ -45,6 +45,16 @@ const app = document.querySelector('#app');
 const notice = document.querySelector('#notice');
 const initial = JSON.parse(document.querySelector('#bootstrap').textContent);
 const offline = Boolean(initial.offline);
+const RANK = "https://script.google.com/macros/s/AKfycbz_GEB5z3oiQxxM8Z3qS3PlkG90PqvwovrFw-CmsSVCFUzQclOz1MmzPP-jMyApOnJu/exec";
+const rankOn = Boolean(RANK);
+let myRank = null;
+const deviceId = (() => { try { let d = localStorage.getItem("history-dev"); if (!d) { d = "h-" + Math.random().toString(36).slice(2, 10); localStorage.setItem("history-dev", d); } return d; } catch { return ""; } })();
+async function rankApi(body) {
+  const response = await fetch(RANK, body === undefined ? {} : { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(body) });
+  const data = await response.json().catch(() => ({}));
+  if (!data.ok) throw new Error(data.error || "랭킹 서버에 연결하지 못했어. 잠시 후 다시 해 줘.");
+  return data;
+}
 const letters = Array.from('ㄱㄴㄷㄹㅁㅂㅅㅇ');
 const localKey = 'history-order-kr-v1';
 let session = null, position = 0, view = 'home', report = null, rankSaved = false;
@@ -87,7 +97,7 @@ function home() {
     (session ? button(report ? '지난 결과 보기' : '이어 풀기', 'resume', 'class="primary"') : '') +
     button(session ? '새로 시작' : '퀴즈 시작', 'start', session ? '' : 'class="primary"') +
     '</div><p class="muted status" id="status" role="status">' +
-    (offline ? '풀던 문제는 이 기기에 저장돼. 다 풀면 점수와 약한 부분을 알려 줘.' : '닉네임은 결과를 랭킹에 올릴 때만 필요해.') +
+    (rankOn ? '다 풀면 점수와 약한 부분을 알려 주고, 닉네임으로 친구들과 랭킹을 겨룰 수 있어.' : offline ? '풀던 문제는 이 기기에 저장돼. 다 풀면 점수와 약한 부분을 알려 줘.' : '닉네임은 결과를 랭킹에 올릴 때만 필요해.') +
     '</p></div><aside class="facts"><strong>30문제 · 100점</strong><p>난이도 1~5 · 문항당 1~5점</p><div class="rail"><p>1910년대 일제 통치와 독립운동</p><p>광복과 정부 수립</p><p>6·25 전쟁과 4·19 전후</p></div><p>해냄에듀 한국사2 · 학교 학습지 범위</p></aside></section>';
 }
 function question(focus) {
@@ -132,9 +142,9 @@ function results() {
   const weakest = (rows) => [...rows].filter(row => row.earned < row.max)
     .sort((a,b) => a.earned / a.max - b.earned / b.max || (b.max-b.earned)-(a.max-a.earned))[0];
   const area = weakest(report.areas), type = weakest(report.types);
-  const form = offline ? '<p class="muted">점수는 이 기기에만 저장돼. 친구한테 링크를 보내서 같이 풀어 봐.</p>' : rankSaved ?
-    '<p class="callout">공유 랭킹에 기록했어.</p>' :
-    '<form id="rankForm" class="rankForm stack"><label>공개 랭킹 닉네임<input name="nickname" required minlength="2" maxlength="14" placeholder="예: 연표탐험가"></label><span class="muted">닉네임·점수·풀이 시간이 다른 참가자에게 표시돼.</span><button class="primary">랭킹에 기록</button></form>';
+  const form = !rankOn ? '<p class="muted">점수는 이 기기에만 저장돼. 친구한테 링크를 보내서 같이 풀어 봐.</p>' : rankSaved ?
+    '<p class="callout">랭킹에 기록했어.' + (myRank ? ' 지금 <strong>' + myRank + '위</strong>야.' : '') + '</p>' :
+    '<form id="rankForm" class="rankForm stack"><label>공개 랭킹 닉네임<input name="nickname" required minlength="2" maxlength="14" placeholder="예: 연표탐험가"></label><span class="muted">닉네임·점수·풀이 시간이 랭킹에 공개돼. 실명 말고 별명을 써도 돼.</span><button class="primary">랭킹에 기록</button></form>';
   app.innerHTML = '<section class="panel stack"><div><p class="eyebrow">채점 결과</p><p class="score">' + report.score + '<span class="muted"> / 100점</span></p><p>' + report.correct + '/30문제 정답 · ' + elapsed(report.elapsed) +
     '</p></div><p class="callout">' + (area ? '먼저 복습할 분야는 <strong>' + escapeHTML(area.name) + '</strong>야. ' : '모든 문항을 맞혔어.') +
     (type ? '우선 연습할 유형은 <strong>' + escapeHTML(type.name) + '</strong>이야. ' + tips[type.name] : '') + '</p>' +
@@ -147,14 +157,14 @@ function results() {
         escapeHTML(q.area) + ' · ' + escapeHTML(item.type) + '</p><p>내 배열 ' + (selected.map(letter).join(' → ') || '미응답') + '</p><p>정답 ' +
         item.cards.map(({id}) => letter(id)).join(' → ') + '</p><ol>' + item.cards.map(card => '<li><strong>' +
         escapeHTML(card.date) + '</strong> ' + escapeHTML(card.event) + '</li>').join('') + '</ol><p class="muted">' + escapeHTML(item.source) + '</p></details>';
-    }).join('') + form + '<div class="row">' + button('처음으로','home') + (offline ? '' : button('전체 랭킹','rank')) + '</div><p id="status" class="muted status" role="status"></p></section>';
+    }).join('') + form + '<div class="row">' + button('처음으로','home') + (rankOn ? button('전체 랭킹','rank') : '') + '</div><p id="status" class="muted status" role="status"></p></section>';
 }
 async function ranking() {
-  app.innerHTML = '<section class="panel stack"><h2>공유 랭킹</h2><p class="muted">점수가 높은 순으로, 동점이면 풀이 시간이 짧은 순으로 정렬해.</p><div id="ranking">불러오는 중…</div>' +
+  app.innerHTML = '<section class="panel stack"><h2>랭킹</h2><p class="muted">닉네임마다 가장 좋은 기록 하나만 보여. 점수가 높은 순, 같으면 빨리 푼 순이야.</p><div id="ranking">불러오는 중…</div>' +
     (session ? button(report ? '내 결과로 돌아가기' : '문제 계속 풀기','resume') : button('처음으로','home')) + '</section>';
   const target = document.querySelector('#ranking');
   try {
-    const {ranking: rows} = await api('ranking');
+    const {ranking: rows} = await rankApi();
     target.innerHTML = rows.length ? '<table class="table"><thead><tr><th scope="col">순위</th><th scope="col">닉네임</th><th scope="col">점수</th><th scope="col">시간</th></tr></thead><tbody>' +
       rows.map((row,index) => '<tr><td>'+(index+1)+'</td><td>'+escapeHTML(row.nickname)+'</td><td>'+row.score+'점</td><td>'+elapsed(row.elapsed)+'</td></tr>').join('') + '</tbody></table>' : '<p>아직 등록된 기록이 없어.</p>';
   } catch (error) { target.textContent = error.message; }
@@ -239,11 +249,13 @@ app.addEventListener('submit', async event => {
   busy = true;
   const submit = event.target.querySelector('button');
   submit.disabled = true;
-  try { await api('ranking',{id:session.id,nickname}); rankSaved = true; storeSession(); render(); announce('공유 랭킹에 기록했어.'); }
+  try { const res = await rankApi({nickname, answers: session.answers, elapsed: report.elapsed, device: deviceId});
+    const mine = res.ranking.findIndex(row => row.nickname.toLowerCase() === nickname.toLowerCase());
+    myRank = mine >= 0 ? mine + 1 : null; rankSaved = true; storeSession(); render(); announce('공유 랭킹에 기록했어.'); }
   catch (error) { tell(error.message); }
   finally { busy = false; submit.disabled = false; }
 });
-document.querySelector('#rankOpen').hidden = offline;
+document.querySelector('#rankOpen').hidden = !rankOn;
 document.querySelector('#rankOpen').addEventListener('click', () => operate('rank'));
 const share = document.querySelector('#share');
 share.hidden = false;
