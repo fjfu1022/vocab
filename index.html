@@ -1184,7 +1184,7 @@ setInterval(() => { if (clockRunning()) { clockSync(); saveTime(); } clockPaint(
 render();
 </script>
 <script>(function(){
-  var CK='cal.cfg.v1', SK='vocab.sync.v1';
+  var CK='cal.cfg.v1', SK='vocab.sync.v2';
   function get(k,d){ try{ var v=JSON.parse(localStorage.getItem(k)); return v==null?d:v; }catch(e){ return d; } }
   function put(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
   (function(){ var m=/[#&]c=([^&]+)/.exec(location.hash); if(!m) return;
@@ -1207,6 +1207,7 @@ render();
         M.byMode=M.byMode||{}; M.byMode[mode]=M.byMode[mode]||{}; M.events=M.events||{}; M.events[mode]=M.events[mode]||{};
         var a=M.byMode[mode][id];
         if(s&&(!a||(a.at||0)<(s.at||0))){ M.byMode[mode][id]=s; st.sent[r.id]=s.at; chM=true; }
+        else if(s&&a&&(a.at||0)>(s.at||0)){ delete st.sent[r.id]; }  /* 우편함 쪽이 더 옛것이면 내 것을 다시 올린다 */
         var seen={}, all=(M.events[mode][id]||[]).concat(ev).filter(function(e){ if(!e||seen[e.at]) return false; seen[e.at]=1; return true; });
         if(all.length!==(M.events[mode][id]||[]).length){ M.events[mode][id]=all.sort(function(x,y){return x.at-y.at}); chM=true; }
       } else if(r.kind==='vocabtime'&&T){
@@ -1222,10 +1223,10 @@ render();
     var M=mem(), T=tl(), out=[];
     if(M&&M.byMode) Object.keys(M.byMode).forEach(function(mode){ Object.keys(M.byMode[mode]).forEach(function(id){
       var s=M.byMode[mode][id], k=mode+'|'+id;
-      if(s&&s.at&&!(st.sent[k]>=s.at)) out.push({kind:'vocab',id:k,data:{s:s,ev:((M.events||{})[mode]||{})[id]||[]},updated:s.at,deleted:false,device:st.dev});
+      if(s&&s.at&&!(st.sent[k]>=s.at)) out.push({kind:'vocab',id:k,data:{s:s,ev:((M.events||{})[mode]||{})[id]||[]},updated:Date.now(),deleted:false,at:s.at,device:st.dev});
     }); });
     if(T) T.sessions.forEach(function(x){ if(x&&x.startedAt&&!st.sent['t'+x.startedAt])
-      out.push({kind:'vocabtime',id:String(x.startedAt),data:x,updated:x.finishedAt||x.startedAt,deleted:false,device:st.dev}); });
+      out.push({kind:'vocabtime',id:String(x.startedAt),data:x,updated:Date.now(),deleted:false,device:st.dev}); });
     return out;
   }
   async function sync(){
@@ -1241,7 +1242,7 @@ render();
         var ch=out.slice(i,i+300);
         var p=await fetch(c.url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({key:c.key,records:ch})});
         var q=await p.json(); if(!q.ok) throw Error(q.error||'올리기 실패');
-        ch.forEach(function(x){ if(x.kind==='vocab') st.sent[x.id]=x.updated; else st.sent['t'+x.id]=1; }); save();
+        ch.forEach(function(x){ if(x.kind==='vocab') st.sent[x.id]=x.at; else st.sent['t'+x.id]=1; }); save();
       }
     }catch(e){ console.warn('단어장 동기화', e); }
     busy=false;
