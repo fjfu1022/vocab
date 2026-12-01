@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="ko">
+<head><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#001c64">
+<title>한국사 순서 퀴즈</title>
+<style>
+:root{font-family:"맑은 고딕",system-ui,sans-serif;color:#172342;background:#edf1fa;line-height:1.6;--blue:#002fa7;--deep:#001c64;--muted:#506182;--line:#d9e0f2}
+*{box-sizing:border-box}body{margin:0}button,input{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #002fa7;outline-offset:3px}button:disabled{opacity:.45;cursor:default}button{background:#fff;color:var(--deep);border:1px solid var(--line);padding:.55rem .85rem;border-radius:10px;font-weight:700}button.primary{background:var(--blue);color:white;border-color:var(--blue)}a{color:var(--blue)}
+header{background:var(--deep);color:white}nav{max-width:1040px;margin:auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:10px}nav button{background:transparent;color:white;border-color:#7385b0;padding:.35rem .7rem;font-size:.88rem}nav button:focus-visible{outline-color:white}nav strong{font-size:.95rem}main{max-width:1040px;margin:22px auto 50px;padding:0 16px}.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:clamp(16px,3.5vw,30px);box-shadow:0 10px 26px #001c6409}.hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px}h1,h2,h3,p{margin:0}h1{font-size:clamp(1.8rem,5vw,3.1rem);line-height:1.2;letter-spacing:-.06em;color:var(--deep)}h2{font-size:1.35rem;line-height:1.35;letter-spacing:-.035em}h3{font-size:1.05rem}.eyebrow,.muted{color:var(--muted);font-size:.9rem}.eyebrow{color:var(--blue);font-weight:800;letter-spacing:.02em}.stack{display:grid;gap:14px}.row,.actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.spread{justify-content:space-between}.facts{border-radius:18px;padding:24px;background:var(--deep);color:white;display:grid;gap:12px}.facts p{color:#e0e8ff}.facts strong{font-size:1.2rem}.rail{position:relative;border-left:2px solid #9eb5ff;padding-left:15px;margin-left:5px}.rail p{position:relative}.rail p::before{content:"";position:absolute;left:-21px;top:.58em;width:9px;height:9px;background:#c4d3ff;border-radius:50%}.viewTitle{margin:5px 0 15px}.progress{width:100%;accent-color:var(--blue);height:10px}.chip{background:#e9eefc;color:var(--deep);border-radius:6px;padding:.12rem .48rem;font-size:.87rem;font-weight:700}.turnHead{margin-bottom:16px}.columns,.diagnosis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.box{background:#f5f7fc;border:1px solid var(--line);border-radius:13px;padding:11px;min-width:0}.cards{display:grid;gap:8px;margin-top:8px}.choice,.placed{display:flex;align-items:center;gap:8px;background:white;border:1px solid var(--line);border-radius:9px;padding:8px;min-height:47px;text-align:left;width:100%;word-break:keep-all;overflow-wrap:anywhere;font-size:.94rem}.choice:hover{border-color:var(--blue)}.letter{background:#e8eefc;color:var(--deep);border-radius:6px;min-width:25px;text-align:center;font-weight:800;flex:none}.placed{flex-wrap:wrap}.placed span:nth-child(2){flex:1;min-width:135px}.controls{display:flex;gap:3px;margin-left:auto}.controls button{font-size:.82rem;padding:.27rem .48rem}.questionMap{display:grid;grid-template-columns:repeat(auto-fit,minmax(39px,1fr));gap:5px}.questionMap button{padding:.3rem;font-size:.82rem}.questionMap button.done{background:#e8eefc}.questionMap button.current{background:var(--deep);color:white}summary{cursor:pointer;font-weight:700}.callout{padding:10px 12px;border-left:3px solid var(--blue);background:#edf2ff}.score{font-size:clamp(2.1rem,8vw,4rem);line-height:1.15;font-weight:800;color:var(--deep)}.meterRow{margin-top:10px}.meterRow progress{display:block}.review{border-bottom:1px solid var(--line);padding:12px 0}.review ol{padding-left:24px;margin:.5rem 0}.review li{padding-bottom:4px}.table{border-collapse:collapse;width:100%}.table th,.table td{padding:8px 5px;text-align:left;border-bottom:1px solid var(--line);overflow-wrap:anywhere}label{font-weight:700}input{width:100%;padding:.55rem;border:1px solid #7180a4;border-radius:8px}.rankForm{max-width:390px}.status{min-height:1.6em}.error{color:#a02a16}section[hidden],button[hidden]{display:none!important}.sr{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+@media(max-width:680px){.hero,.columns,.diagnosis{grid-template-columns:1fr}main{margin-top:12px}.facts{padding:16px}.placed span:nth-child(2){min-width:120px}.answerBox{position:relative}.panel{border-radius:14px}.questionMap{grid-template-columns:repeat(10,1fr)}}
+</style>
+</head>
+<body>
+<header><nav><strong>한국사2 · 기말 대비</strong><div class="row"><button id="rankOpen">랭킹</button><button id="share" hidden>링크 복사</button></div></nav></header>
+<main id="app"></main>
+<div id="notice" class="sr" role="status"></div>
+<script id="bootstrap" type="application/json">{"version":"history-2026-final-v1","offline":true,"questions":[{"level":1,"area":"일제 통치","type":"시대 흐름","source":"교과서 8~9, 14~15, 42~43쪽 · 중간 학습지 주제 1·3·8","title":"통치 방식을 시대순으로","cards":[{"date":"1910","event":"헌병이 경찰 업무를 맡는 무단 통치가 시작되었다."},{"date":"1919","event":"일제가 3·1 운동 이후 이른바 문화 통치로 전환했다."},{"date":"1937","event":"중일 전쟁 이후 전시 동원 체제가 본격화했다."}]},{"level":1,"area":"광복·정부 수립","type":"시대 흐름","source":"교과서 62~69쪽 · 기말 학습지 1~2","title":"광복에서 정부 수립까지","cards":[{"date":"1945.08","event":"조선이 일제의 식민 지배에서 벗어났다."},{"date":"1948.05.10","event":"제헌 국회 의원을 뽑는 총선거를 실시했다."},{"date":"1948.08.15","event":"대한민국 정부가 수립되었다."}]},{"level":1,"area":"6·25 전쟁","type":"시대 흐름","source":"교과서 74~77쪽 · 기말 학습지 3","title":"전쟁의 시작과 반격","cards":[{"date":"1950.06.25","event":"북한군이 38도선을 넘어 남침했다."},{"date":"1950.09.15","event":"유엔군이 인천에 상륙했다."},{"date":"1953.07.27","event":"정전 협정이 체결되었다."}]},{"level":2,"area":"독립운동","type":"시대 흐름","source":"교과서 10~13, 24~25쪽 · 중간 학습지 주제 2·4","title":"국외 독립운동의 흐름","cards":[{"date":"1911","event":"서간도에 신흥 강습소를 세웠다."},{"date":"1919.04","event":"상하이에서 대한민국 임시 정부를 세웠다."},{"date":"1920.06","event":"독립군이 봉오동에서 일본군에 승리했다."}]},{"level":2,"area":"일제 통치","type":"유사 명칭","source":"교과서 9, 15, 43쪽 · 중간 학습지 주제 1·3·8","title":"토지·쌀·전쟁 동원 정책","cards":[{"date":"1912","event":"토지 조사령을 공포했다."},{"date":"1920","event":"산미 증식 계획을 시작했다."},{"date":"1938","event":"국가 총동원법을 제정했다."}]},{"level":2,"area":"광복·정부 수립","type":"시대 흐름","source":"교과서 62~64, 68~69쪽 · 기말 학습지 1~2","title":"회의와 두 정부","cards":[{"date":"1945.12","event":"모스크바 3국 외상 회의에서 한반도 문제를 논의했다."},{"date":"1948.08.15","event":"대한민국 정부가 수립되었다."},{"date":"1948.09.09","event":"조선 민주주의 인민 공화국이 수립되었다."}]},{"level":2,"area":"이승만 정부","type":"유사 명칭","source":"교과서 82~90쪽 · 기말 학습지 4","title":"세 차례 개헌","cards":[{"date":"1952","event":"대통령 직선제를 도입한 발췌 개헌이 이루어졌다."},{"date":"1954","event":"초대 대통령에 한해 중임 제한을 없앤 사사오입 개헌이 이루어졌다."},{"date":"1960.06","event":"내각 책임제를 채택한 제3차 개헌이 이루어졌다."}]},{"level":3,"area":"독립운동","type":"근접 시기","source":"교과서 12~13, 19~21쪽 · 중간 학습지 주제 2·4","title":"1919년 독립운동","cards":[{"date":"1919.02.08","event":"도쿄의 한국인 유학생들이 독립을 선언했다."},{"date":"1919.03.01","event":"서울 등지에서 독립 선언과 만세 시위가 시작되었다."},{"date":"1919.04","event":"상하이의 대한민국 임시 정부가 수립되었다."},{"date":"1919.09","event":"여러 임시 정부가 상하이의 대한민국 임시 정부로 통합되었다."}]},{"level":3,"area":"독립운동","type":"인과 추론","source":"교과서 24~25쪽 · 중간 학습지 주제 4","title":"만주 독립군의 전투와 이동","cards":[{"date":"1920.06","event":"홍범도 부대 등이 봉오동에서 일본군을 격파했다."},{"date":"1920.10","event":"북로 군정서 등이 청산리 일대에서 일본군에 승리했다."},{"date":"1920.11","event":"일본군이 간도에서 한인 주민 학살을 이어갔다."},{"date":"1921","event":"러시아 자유시에서 독립군이 큰 피해를 보았다."}]},{"level":3,"area":"일제 통치","type":"유사 명칭","source":"교과서 9, 14~15쪽 · 중간 학습지 주제 1·3","title":"식민 통치 법령의 변화","cards":[{"date":"1910","event":"회사 설립에 조선 총독의 허가가 필요해졌다."},{"date":"1912","event":"토지 조사령을 공포했다."},{"date":"1920","event":"회사령을 폐지했다."},{"date":"1925","event":"사회주의 운동 등을 탄압하는 치안 유지법을 제정했다."}]},{"level":3,"area":"독립운동","type":"인과 추론","source":"교과서 32~36쪽 · 중간 학습지 주제 6~7","title":"민족 협동 전선과 학생 운동","cards":[{"date":"1926.06","event":"순종의 인산일에 학생 등이 만세 운동을 벌였다."},{"date":"1926.11","event":"사회주의 세력이 비타협적 민족주의 세력과의 협력을 선언했다."},{"date":"1927.02","event":"민족주의와 사회주의 세력이 신간회를 창립했다."},{"date":"1929.11","event":"광주에서 시작한 학생 항일 운동이 전국으로 확산되었다."}]},{"level":3,"area":"일제 통치","type":"인과 추론","source":"교과서 42~45쪽 · 중간 학습지 주제 8","title":"전쟁 확대와 전시 동원","cards":[{"date":"1931","event":"일제가 만주 사변을 일으켰다."},{"date":"1937","event":"일제가 중일 전쟁을 일으켰다."},{"date":"1938","event":"일제가 국가 총동원법을 제정했다."},{"date":"1939","event":"국민 징용령이 제정되었다."}]},{"level":3,"area":"광복·정부 수립","type":"근접 시기","source":"교과서 60~64쪽 · 기말 학습지 1","title":"연합국 회의와 광복","cards":[{"date":"1943.11","event":"카이로 선언에서 한국의 독립을 처음 명시했다."},{"date":"1945.02","event":"얄타 회담이 열렸다."},{"date":"1945.07","event":"포츠담 선언에서 카이로 선언의 이행을 확인했다."},{"date":"1945.08","event":"8·15 광복을 맞았다."}]},{"level":3,"area":"광복·정부 수립","type":"인과 추론","source":"교과서 67~69쪽 · 기말 학습지 2","title":"총선거부터 정부 수립까지","cards":[{"date":"1948.02","event":"유엔 소총회가 선거가 가능한 지역에서 총선거를 하기로 결정했다."},{"date":"1948.05.10","event":"제헌 국회 의원을 선출하는 총선거가 열렸다."},{"date":"1948.07.17","event":"제헌 헌법을 공포했다."},{"date":"1948.08.15","event":"대한민국 정부가 수립되었다."}]},{"level":3,"area":"6·25 전쟁","type":"인과 추론","source":"교과서 74~76쪽 · 기말 학습지 3","title":"북진과 후퇴의 전환점","cards":[{"date":"1950.09.15","event":"유엔군이 인천 상륙 작전을 벌였다."},{"date":"1950.09.28","event":"국군과 유엔군이 서울을 수복했다."},{"date":"1950.10","event":"중국군이 전쟁에 개입했다."},{"date":"1951.01.04","event":"국군과 유엔군이 서울에서 물러나는 1·4 후퇴가 일어났다."}]},{"level":3,"area":"이승만 정부","type":"인과 추론","source":"교과서 88~89쪽 · 기말 학습지 4","title":"부정 선거에서 대통령 하야까지","cards":[{"date":"1960.03.15","event":"부정 선거에 항의하여 마산에서 시위가 일어났다."},{"date":"1960.04.11","event":"김주열 학생의 시신이 발견되었다."},{"date":"1960.04.19","event":"학생과 시민들의 시위가 전국으로 확대되었다."},{"date":"1960.04.26","event":"이승만이 대통령직에서 물러나겠다고 발표했다."}]},{"level":4,"area":"독립운동","type":"유사 명칭","source":"교과서 10~11쪽 · 중간 학습지 주제 2","title":"국내외 비밀 결사와 독립운동 조직","cards":[{"date":"1911","event":"서간도에서 경학사를 조직했다."},{"date":"1912","event":"임병찬 등이 독립 의군부를 조직했다."},{"date":"1913","event":"평양에서 여성 비밀 결사인 송죽회를 조직했다."},{"date":"1914","event":"연해주에서 대한 광복군 정부를 세웠다."},{"date":"1915","event":"박상진 등이 대한 광복회를 조직했다."}]},{"level":4,"area":"독립운동","type":"유사 명칭","source":"교과서 24~25쪽 · 중간 학습지 주제 4","title":"독립군 재편과 3부","cards":[{"date":"1920.10","event":"북로 군정서 등이 청산리에서 일본군과 전투를 벌였다."},{"date":"1921","event":"러시아 자유시에서 독립군이 큰 피해를 보았다."},{"date":"1923","event":"압록강 연안에 참의부가 조직되었다."},{"date":"1924","event":"남만주에서 정의부가 조직되었다."},{"date":"1925","event":"북만주에서 신민부가 조직되었다."}]},{"level":4,"area":"독립운동","type":"단원 교차","source":"교과서 32~36, 46~47쪽 · 중간 학습지 주제 6~9","title":"국내 협동 전선과 국외 의거","cards":[{"date":"1926.11","event":"사회주의 세력이 정우회 선언을 발표했다."},{"date":"1927.02","event":"신간회가 창립되었다."},{"date":"1929.11","event":"광주 학생 항일 운동이 시작되었다."},{"date":"1931","event":"김구가 한인 애국단을 조직했다."},{"date":"1932.04","event":"윤봉길이 훙커우 공원에서 의거를 일으켰다."}]},{"level":4,"area":"일제 통치","type":"단원 교차","source":"교과서 42~45, 48~49쪽 · 중간 학습지 주제 8~10","title":"침략과 언어 탄압","cards":[{"date":"1937","event":"일제가 중일 전쟁을 일으켰다."},{"date":"1938","event":"일제가 국가 총동원법을 제정했다."},{"date":"1940","event":"일제가 창씨개명을 시행했다."},{"date":"1941","event":"일제가 아시아·태평양 전쟁을 일으켰다."},{"date":"1942","event":"일제가 조선어학회 회원들을 탄압했다."}]},{"level":4,"area":"광복·정부 수립","type":"유사 명칭","source":"교과서 64, 67~69쪽 · 기말 학습지 1~2","title":"두 차례 미소 공동 위원회와 유엔 결정","cards":[{"date":"1945.12","event":"모스크바 3국 외상 회의가 열렸다."},{"date":"1946.03","event":"제1차 미소 공동 위원회가 열렸다."},{"date":"1946.10","event":"좌우 합작 위원회가 좌우 합작 7원칙을 발표했다."},{"date":"1947.05","event":"제2차 미소 공동 위원회가 열렸다."},{"date":"1947.11","event":"유엔 총회가 인구 비례에 따른 남북한 총선거 실시를 결의했다."}]},{"level":4,"area":"광복·정부 수립","type":"근접 시기","source":"교과서 67~71쪽 · 기말 학습지 2","title":"1948년 봄과 여름","cards":[{"date":"1948.02","event":"유엔 소총회가 선거 가능 지역에서의 총선거 실시를 결정했다."},{"date":"1948.04.03","event":"제주에서 무장 봉기가 일어났다."},{"date":"1948.04.19","event":"평양에서 남북 협상을 위한 연석회의가 열리기 시작했다."},{"date":"1948.05.10","event":"남한에서 제헌 국회 의원 선거가 실시되었다."},{"date":"1948.07.17","event":"제헌 헌법이 공포되었다."}]},{"level":4,"area":"6·25 전쟁","type":"단원 교차","source":"교과서 75~77, 82~85쪽 · 기말 학습지 3~4","title":"전쟁 중 정치와 정전","cards":[{"date":"1951.07","event":"정전 회담이 시작되었다."},{"date":"1952.07","event":"발췌 개헌이 통과되었다."},{"date":"1953.06","event":"이승만 정부가 반공 포로를 석방했다."},{"date":"1953.07.27","event":"정전 협정이 체결되었다."},{"date":"1953.10","event":"한미 상호 방위 조약이 체결되었다."}]},{"level":4,"area":"이승만 정부","type":"단원 교차","source":"교과서 68~73, 82~85쪽 · 기말 학습지 2·4","title":"정부 수립과 국내 정치","cards":[{"date":"1948.08","event":"대한민국 정부가 수립되었다."},{"date":"1948.09","event":"반민족 행위 처벌법이 제정되었다."},{"date":"1949.06","event":"농지 개혁법이 제정되었다."},{"date":"1952","event":"대통령 직선제를 채택하는 개헌이 이루어졌다."},{"date":"1954","event":"초대 대통령의 중임 제한을 없애는 개헌이 이루어졌다."}]},{"level":5,"area":"독립운동","type":"근접 시기","source":"교과서 19~25, 27쪽 · 중간 학습지 주제 4~5","title":"1919~1920년 독립운동의 촘촘한 순서","cards":[{"date":"1919.02.08","event":"도쿄 유학생들이 2·8 독립 선언을 발표했다."},{"date":"1919.03.01","event":"국내에서 3·1 운동이 시작되었다."},{"date":"1919.04","event":"상하이에서 대한민국 임시 정부가 수립되었다."},{"date":"1919.09","event":"여러 임시 정부가 상하이의 대한민국 임시 정부로 통합되었다."},{"date":"1919.11","event":"김원봉 등이 의열단을 조직했다."},{"date":"1920.06","event":"독립군이 봉오동에서 승리했다."},{"date":"1920.10","event":"독립군이 청산리에서 승리했다."}]},{"level":5,"area":"일제 통치","type":"단원 교차","source":"교과서 32~36, 42~45, 48~49쪽 · 중간 학습지 주제 6~10","title":"운동과 탄압의 교차 연표","cards":[{"date":"1926.11","event":"사회주의 세력이 비타협적 민족주의 세력과의 연대를 내세웠다."},{"date":"1927.02","event":"민족 협동 전선인 신간회가 창립되었다."},{"date":"1929.11","event":"광주 학생 항일 운동이 시작되었다."},{"date":"1937","event":"일제가 중국과 전면전을 시작했다."},{"date":"1938","event":"일제가 인력과 물자를 전쟁에 동원하는 국가 총동원법을 제정했다."},{"date":"1940","event":"일제가 일본식 성명 사용을 강요하는 창씨개명을 시행했다."},{"date":"1942","event":"일제가 한글 연구 단체인 조선어학회를 탄압했다."}]},{"level":5,"area":"광복·정부 수립","type":"유사 명칭","source":"교과서 62~64, 67쪽 · 기말 학습지 1~2","title":"정부·위원회·유엔을 연결하기","cards":[{"date":"1945.08.15","event":"여운형 등이 조선 건국 준비 위원회를 조직했다."},{"date":"1945.09.06","event":"조선 인민 공화국 수립이 선포되었다."},{"date":"1945.12","event":"모스크바에서 임시 민주 정부 수립과 미소 공동 위원회 설치 등이 결정되었다."},{"date":"1946.03","event":"제1차 미소 공동 위원회가 열렸다."},{"date":"1946.06","event":"이승만이 정읍에서 남한만의 정부 수립을 주장했다."},{"date":"1946.10","event":"좌우 합작 위원회가 합작 원칙을 발표했다."},{"date":"1947.05","event":"제2차 미소 공동 위원회가 열렸다."},{"date":"1947.11","event":"유엔 총회가 남북한 총선거를 결의했다."}]},{"level":5,"area":"광복·정부 수립","type":"근접 시기","source":"교과서 67~73쪽 · 기말 학습지 2","title":"1948년 정부 수립 안팎","cards":[{"date":"1948.02","event":"유엔 소총회가 선거 가능 지역에서의 총선거 실시를 결정했다."},{"date":"1948.04.03","event":"제주에서 무장 봉기가 일어났다."},{"date":"1948.04.19","event":"평양에서 남북 협상을 위한 연석회의가 열리기 시작했다."},{"date":"1948.05.10","event":"제헌 국회 의원을 뽑는 총선거가 실시되었다."},{"date":"1948.07.17","event":"제헌 헌법이 공포되었다."},{"date":"1948.08.15","event":"대한민국 정부가 수립되었다."},{"date":"1948.09.09","event":"북한 정권이 수립되었다."},{"date":"1948.10.19","event":"제주 출동 명령에 반발한 여수 주둔 군인들이 봉기했다."}]},{"level":5,"area":"6·25 전쟁","type":"단원 교차","source":"교과서 74~77, 82~85쪽 · 기말 학습지 3~4","title":"전선 변화와 대통령 직선제","cards":[{"date":"1950.09","event":"유엔군이 인천에 상륙했다."},{"date":"1950.10","event":"중국군이 전쟁에 개입했다."},{"date":"1951.01","event":"국군과 유엔군이 서울에서 후퇴했다."},{"date":"1951.07","event":"개성에서 정전 회담이 시작되었다."},{"date":"1952.07","event":"대통령 직선제를 도입하는 개헌안이 통과되었다."},{"date":"1953.06","event":"이승만 정부가 반공 포로를 일방적으로 석방했다."},{"date":"1953.07","event":"정전 협정이 체결되었다."},{"date":"1953.10","event":"한미 상호 방위 조약이 체결되었다."}]},{"level":5,"area":"이승만 정부","type":"근접 시기","source":"교과서 88~90쪽 · 기말 학습지 4","title":"4·19 전후의 사건과 헌정 변화","cards":[{"date":"1960.02.28","event":"대구 학생들이 일요일 등교 지시에 항의하며 시위했다."},{"date":"1960.03.15","event":"부정 선거에 항의해 마산에서 시위가 일어났다."},{"date":"1960.04.11","event":"김주열 학생의 시신이 발견되었다."},{"date":"1960.04.18","event":"고려대 학생들이 시위를 마치고 돌아가다 습격을 받았다."},{"date":"1960.04.19","event":"학생과 시민들이 전국에서 시위를 벌였다."},{"date":"1960.04.26","event":"이승만이 대통령직 사임 의사를 밝혔다."},{"date":"1960.06","event":"내각 책임제를 채택한 헌법 개정이 이루어졌다."},{"date":"1960.07.29","event":"개정 헌법에 따른 총선거가 실시되었다."}]}]}</script>
+<script>function grade(questions, answers, elapsed) {
+  const areas = new Map(), types = new Map();
+  const tally = (map, name, level, correct) => {
+    if (!map.has(name)) map.set(name,{name, earned:0, max:0, correct:0, count:0});
+    const row = map.get(name);
+    row.max += level;
+    row.earned += correct ? level : 0;
+    row.correct += Number(correct);
+    row.count++;
+  };
+  const items = questions.map((q,index) => {
+    const answer = answers[index];
+    const correct = answer.length === q.cards.length && answer.every((id,i) => id === i);
+    tally(areas,q.area,q.level,correct);
+    tally(types,q.type,q.level,correct);
+    return {earned:correct ? q.level : 0, type:q.type, source:q.source,
+      cards:q.cards.map((card,id) => ({id,...card}))};
+  });
+  return {score:items.reduce((sum,item) => sum + item.earned,0),
+    correct:items.filter(item => item.earned > 0).length, elapsed, answers,
+    areas:[...areas.values()], types:[...types.values()], items};
+}
+const app = document.querySelector('#app');
+const notice = document.querySelector('#notice');
+const initial = JSON.parse(document.querySelector('#bootstrap').textContent);
+const offline = Boolean(initial.offline);
+const letters = Array.from('ㄱㄴㄷㄹㅁㅂㅅㅇ');
+const localKey = 'history-order-kr-v1';
+let session = null, position = 0, view = 'home', report = null, rankSaved = false;
+let busy = false;
+const escapeHTML = (value) => String(value).replace(/[&<>"']/g, char =>
+  ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[char]);
+const button = (label, action, extra = '') => '<button type="button" data-do="' + action + '" ' + extra + '>' + label + '</button>';
+const elapsed = (sec) => Math.floor(sec / 60) + '분 ' + sec % 60 + '초';
+const announce = (message) => { notice.textContent = message; };
+function storeSession() {
+  try { localStorage.setItem(localKey, JSON.stringify({ session, position, report, rankSaved })); } catch {}
+}
+try {
+  ({ session = null, position = 0, report = null, rankSaved = false } = JSON.parse(localStorage.getItem(localKey) || '{}'));
+  if (session?.version !== initial.version) { session = null; report = null; position = 0; rankSaved = false; }
+} catch {}
+async function api(path, body) {
+  const response = await fetch('/api/' + path, body === undefined ? {} : {
+    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body)
+  });
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(data.error || '연결에 실패했어. 잠시 후 다시 시도해 줘.');
+  return data;
+}
+function shuffle(items) {
+  for (let index = items.length - 1; index > 0; index--) {
+    const next = Math.floor(Math.random() * (index + 1));
+    [items[index], items[next]] = [items[next], items[index]];
+  }
+  if (items.every((item, index) => item.id === index)) items.push(items.shift());
+  return items;
+}
+function localStart() {
+  return { version: initial.version, started: Date.now(), id: 'offline',
+    questions: initial.questions.map(({ level, area, title, cards }) => ({level, area, title,
+      cards: shuffle(cards.map(({ event }, id) => ({id, event})))})) };
+}
+function home() {
+  app.innerHTML = '<section class="hero"><div class="panel stack"><p class="eyebrow">예상문항 · 순서 배열</p><h1>한국사 순서 퀴즈</h1><p>사건 카드를 가장 먼저 일어난 것부터 골라. 다 풀고 나면 어느 시대와 문제 유형을 다시 공부할지 확인할 수 있어.</p><div class="actions">' +
+    (session ? button(report ? '지난 결과 보기' : '이어 풀기', 'resume', 'class="primary"') : '') +
+    button(session ? '새로 시작' : '퀴즈 시작', 'start', session ? '' : 'class="primary"') +
+    '</div><p class="muted status" id="status" role="status">' +
+    (offline ? '오프라인 판이야. 온라인 판에서 공유 랭킹을 이용할 수 있어.' : '닉네임은 결과를 랭킹에 올릴 때만 필요해.') +
+    '</p></div><aside class="facts"><strong>30문제 · 100점</strong><p>난이도 1~5 · 문항당 1~5점</p><div class="rail"><p>1910년대 일제 통치와 독립운동</p><p>광복과 정부 수립</p><p>6·25 전쟁과 4·19 전후</p></div><p>해냄에듀 한국사2 · 학교 학습지 범위</p></aside></section>';
+}
+function question(focus) {
+  const q = session.questions[position];
+  const current = session.answers[position];
+  const done = session.questions.filter((item, index) => session.answers[index].length === item.cards.length).length;
+  const cards = q.cards.map((card, index) => ({...card, letter: letters[index]}));
+  const pool = cards.filter(card => !current.includes(card.id));
+  const placed = current.map(id => cards.find(card => card.id === id));
+  const map = session.questions.map((item, index) => button(index + 1, 'go-' + index,
+    'aria-label="' + (index + 1) + '번 문항' + (item.cards.length === session.answers[index].length ? ', 답변 완료' : '') +
+    '" class="' + (session.answers[index].length === item.cards.length ? 'done ' : '') + (index === position ? 'current' : '') + '"' +
+    (index === position ? ' aria-current="step"' : ''))).join('');
+  app.innerHTML = '<section class="panel stack"><div class="turnHead stack"><div class="row spread"><span class="eyebrow">문제 ' + (position + 1) + ' / 30</span><span class="muted">' + done + '개 배열 완료</span></div><progress class="progress" value="' + done + '" max="30" aria-label="배열 완료 문항"></progress><div class="row"><span class="chip">난이도 ' + q.level + '</span><span class="chip">' + q.level + '점</span><span class="chip">' + q.cards.length + '개 배열</span></div><h2 id="questionTitle" tabindex="-1">' + escapeHTML(q.title) + '</h2><p class="muted">가장 먼저 일어난 사건부터 차례대로 골라.</p></div>' +
+    '<div class="columns"><div class="box"><h3>사건 카드</h3><div class="cards">' +
+    (pool.map(card => button('<span class="letter">' + card.letter + '</span><span>' + escapeHTML(card.event) + '</span>', 'add-' + card.id, 'class="choice"')).join('') || '<p class="muted">모든 카드를 골랐어.</p>') +
+    '</div></div><div class="box answerBox"><div class="row spread"><h3>내 배열 <span class="muted">' + current.length + '/' + cards.length + '</span></h3>' + button('비우기','clear', current.length ? '' : 'disabled') + '</div><div class="cards">' +
+    (placed.map((card, index) => '<div class="placed"><span class="letter">' + (index + 1) + '. ' + card.letter + '</span><span>' + escapeHTML(card.event) + '</span><div class="controls">' +
+      button('위','up-' + index, 'aria-label="' + card.letter + ' 카드 위로"' + (index ? '' : ' disabled')) +
+      button('아래','down-' + index, 'aria-label="' + card.letter + ' 카드 아래로"' + (index < placed.length - 1 ? '' : ' disabled')) +
+      button('빼기','remove-' + index, 'aria-label="' + card.letter + ' 카드 빼기"') + '</div></div>').join('') || '<p class="muted">선택한 순서가 여기에 표시돼.</p>') +
+    '</div></div></div><div class="row spread"><div class="actions">' +
+    button('이전','prev', position ? '' : 'disabled') + button('다음','next', position === 29 ? 'disabled' : '') +
+    '</div>' + button('채점하기','submit','class="primary"') + '</div><details ' + (session.map ? 'open' : '') + '><summary>문제 번호로 이동</summary><div class="questionMap">' + map +
+    '</div></details><p id="status" role="status" class="status muted"></p></section>';
+  app.querySelector('details').addEventListener('toggle', event => { session.map = event.target.open; });
+  if (focus) document.querySelector('#questionTitle').focus();
+}
+function meters(label, rows) {
+  return '<div class="box"><h3>' + label + '</h3>' + rows.map(row => '<div class="meterRow"><div class="row spread"><strong>' +
+    escapeHTML(row.name) + '</strong><span class="muted">' + row.earned + '/' + row.max + '점 · ' + row.correct + '/' + row.count + '문제</span></div>' +
+    '<progress class="progress" aria-label="' + escapeHTML(row.name) + ' 획득 점수" value="' + row.earned + '" max="' + row.max + '"></progress></div>').join('') + '</div>';
+}
+const tips = {
+  '시대 흐름':'각 시대의 첫 사건과 마지막 사건을 먼저 고정해 봐.',
+  '근접 시기':'같은 해의 사건은 월과 일을 기준으로 짧은 연표를 다시 만들어 봐.',
+  '유사 명칭':'단체나 회의를 이름·인물·지역·시기로 짝지어 비교해 봐.',
+  '인과 추론':'어떤 사건이 어떤 대응을 불렀는지 앞뒤 한 쌍으로 말해 봐.',
+  '단원 교차':'주제별 연표를 같은 시간축 위에 나란히 놓고 사건을 끼워 넣어 봐.'
+};
+function results() {
+  const weakest = (rows) => [...rows].filter(row => row.earned < row.max)
+    .sort((a,b) => a.earned / a.max - b.earned / b.max || (b.max-b.earned)-(a.max-a.earned))[0];
+  const area = weakest(report.areas), type = weakest(report.types);
+  const form = offline ? '<p class="muted">오프라인 판이야. 점수는 이 브라우저에 저장돼.</p>' : rankSaved ?
+    '<p class="callout">공유 랭킹에 기록했어.</p>' :
+    '<form id="rankForm" class="rankForm stack"><label>공개 랭킹 닉네임<input name="nickname" required minlength="2" maxlength="14" placeholder="예: 연표탐험가"></label><span class="muted">닉네임·점수·풀이 시간이 다른 참가자에게 표시돼.</span><button class="primary">랭킹에 기록</button></form>';
+  app.innerHTML = '<section class="panel stack"><div><p class="eyebrow">채점 결과</p><p class="score">' + report.score + '<span class="muted"> / 100점</span></p><p>' + report.correct + '/30문제 정답 · ' + elapsed(report.elapsed) +
+    '</p></div><p class="callout">' + (area ? '먼저 복습할 분야는 <strong>' + escapeHTML(area.name) + '</strong>야. ' : '모든 문항을 맞혔어.') +
+    (type ? '우선 연습할 유형은 <strong>' + escapeHTML(type.name) + '</strong>이야. ' + tips[type.name] : '') + '</p>' +
+    '<p class="muted">문항 배점만큼 분야·유형 지표에 각각 반영돼. 정답 순서 전체를 맞힌 문제에 점수가 들어가.</p><div class="diagnosis">' +
+    meters('시대·주제별',report.areas) + meters('문제 유형별',report.types) + '</div><h2>문항별 해설</h2>' +
+    report.items.map((item, index) => {
+      const q = session.questions[index], selected = session.answers[index];
+      const letter = id => letters[q.cards.findIndex(card => card.id === id)];
+      return '<details class="review"><summary>' + (index + 1) + '번 · ' + escapeHTML(q.title) + ' · ' + item.earned + '/' + q.level + '점</summary><p class="muted">' +
+        escapeHTML(q.area) + ' · ' + escapeHTML(item.type) + '</p><p>내 배열 ' + (selected.map(letter).join(' → ') || '미응답') + '</p><p>정답 ' +
+        item.cards.map(({id}) => letter(id)).join(' → ') + '</p><ol>' + item.cards.map(card => '<li><strong>' +
+        escapeHTML(card.date) + '</strong> ' + escapeHTML(card.event) + '</li>').join('') + '</ol><p class="muted">' + escapeHTML(item.source) + '</p></details>';
+    }).join('') + form + '<div class="row">' + button('처음으로','home') + (offline ? '' : button('전체 랭킹','rank')) + '</div><p id="status" class="muted status" role="status"></p></section>';
+}
+async function ranking() {
+  app.innerHTML = '<section class="panel stack"><h2>공유 랭킹</h2><p class="muted">점수가 높은 순으로, 동점이면 풀이 시간이 짧은 순으로 정렬해.</p><div id="ranking">불러오는 중…</div>' +
+    (session ? button(report ? '내 결과로 돌아가기' : '문제 계속 풀기','resume') : button('처음으로','home')) + '</section>';
+  const target = document.querySelector('#ranking');
+  try {
+    const {ranking: rows} = await api('ranking');
+    target.innerHTML = rows.length ? '<table class="table"><thead><tr><th scope="col">순위</th><th scope="col">닉네임</th><th scope="col">점수</th><th scope="col">시간</th></tr></thead><tbody>' +
+      rows.map((row,index) => '<tr><td>'+(index+1)+'</td><td>'+escapeHTML(row.nickname)+'</td><td>'+row.score+'점</td><td>'+elapsed(row.elapsed)+'</td></tr>').join('') + '</tbody></table>' : '<p>아직 등록된 기록이 없어.</p>';
+  } catch (error) { target.textContent = error.message; }
+}
+function render(focus = false) {
+  if (view === 'quiz') question(focus);
+  else if (view === 'results') results();
+  else if (view === 'rank') ranking();
+  else home();
+}
+function tell(message) {
+  const status = document.querySelector('#status');
+  if (status) status.textContent = message;
+  announce(message);
+}
+async function operate(action, element) {
+  if (busy) return;
+  if (action === 'home' || action === 'rank' || action === 'resume') {
+    view = action === 'resume' ? (report ? 'results' : 'quiz') : action;
+    render(true);
+    return;
+  }
+  if (action === 'start') {
+    if (session && !report && !confirm('진행 중인 풀이를 지우고 새로 시작할까?')) return;
+    busy = true;
+    element.disabled = true;
+    try {
+      session = offline ? localStart() : await api('start', {});
+      session.answers = session.questions.map(() => []);
+      report = null; rankSaved = false; position = 0; view = 'quiz';
+      storeSession(); render(true);
+    } catch (error) { tell(error.message); }
+    finally { busy = false; element.disabled = false; }
+    return;
+  }
+  if (action === 'submit') {
+    const incomplete = session.answers.filter((answer, i) => answer.length !== session.questions[i].cards.length).length;
+    if (incomplete && !confirm(incomplete + '문제의 배열이 미완성이야. 미완성 문제는 0점이야. 채점할까?')) return;
+    busy = true; element.disabled = true;
+    try {
+      report = offline ? grade(initial.questions, session.answers, Math.floor((Date.now() - session.started)/1000)) :
+        await api('finish',{id:session.id, answers:session.answers});
+      session.answers = report.answers;
+      view = 'results'; storeSession(); render();
+      window.scrollTo(0,0);
+    } catch (error) { tell(error.message); }
+    finally { busy = false; element.disabled = false; }
+    return;
+  }
+  const [operation, indexText] = action.split('-');
+  const index = Number(indexText);
+  const order = session.answers[position];
+  const changeQuestion = ['prev','next','go'].includes(operation);
+  if (operation === 'prev') position--;
+  if (operation === 'next') position++;
+  if (operation === 'go') position = index;
+  if (operation === 'add') order.push(session.questions[position].cards.find(card => String(card.id) === indexText).id);
+  if (operation === 'clear') order.length = 0;
+  if (operation === 'remove') order.splice(index,1);
+  if (operation === 'up' || operation === 'down') {
+    const destination = index + (operation === 'up' ? -1 : 1);
+    [order[index],order[destination]] = [order[destination],order[index]];
+  }
+  storeSession(); render(changeQuestion);
+  if (changeQuestion) window.scrollTo(0,0);
+  else {
+    const nextFocus = document.querySelector('[data-do="' + action + '"]:not(:disabled)') ||
+      document.querySelector('.choice, .controls button:not(:disabled), [data-do="next"]:not(:disabled)') ||
+      document.querySelector('[data-do="submit"]');
+    nextFocus?.focus({preventScroll:true});
+    announce('사건 ' + order.length + '개 배열');
+  }
+}
+app.addEventListener('click', event => {
+  const element = event.target.closest('[data-do]');
+  if (element) operate(element.dataset.do, element);
+});
+app.addEventListener('submit', async event => {
+  event.preventDefault();
+  if (event.target.id !== 'rankForm' || busy) return;
+  const nickname = new FormData(event.target).get('nickname').trim();
+  busy = true;
+  const submit = event.target.querySelector('button');
+  submit.disabled = true;
+  try { await api('ranking',{id:session.id,nickname}); rankSaved = true; storeSession(); render(); announce('공유 랭킹에 기록했어.'); }
+  catch (error) { tell(error.message); }
+  finally { busy = false; submit.disabled = false; }
+});
+document.querySelector('#rankOpen').hidden = offline;
+document.querySelector('#rankOpen').addEventListener('click', () => operate('rank'));
+const share = document.querySelector('#share');
+share.hidden = offline;
+share.addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(location.origin + '/'); share.textContent = '복사됨'; setTimeout(() => { share.textContent = '링크 복사'; },1800); }
+  catch { window.prompt('공유할 링크',location.origin + '/'); }
+});
+render();</script>
+</body>
+</html>
