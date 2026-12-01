@@ -276,6 +276,7 @@ async function sync(){
     let changed = false;
     for (const x of (res.records || []).sort((a, b) => a.updated - b.updated)){
       if (x.device === dev) continue;
+      if (x.kind === 'studyrun'){ if (applyRun(x.data)) changed = true; continue; }
       const pend = OUT[x.kind + '|' + x.id];
       if (pend && pend.updated > x.updated) continue;     /* 이 폰에서 더 나중에 고친 것은 그대로 */
       if (x.kind === 'schedule'){
@@ -406,22 +407,37 @@ function paintTimer(){
   $('#stSubs').innerHTML = STUDY_SUBS.map(n => { const c = subjOf(n);
     return `<button class="chip" data-sub="${n}" aria-pressed="${cur === n}" style="background:${c.bg};color:${c.fg}">${n}</button>`; }).join('');
 }
-function closeRun(){
+function closeRun(at){
   const r = STUDY.run; if (!r) return;
-  const e = Date.now();
+  const e = at || Date.now();
   if (e - r.s >= 5000){
     const seg = Object.assign({s: r.s, e, sub: r.sub}, r.k ? {k: r.k} : {});
     STUDY.segs.push(seg); queue('study', r.s, seg);
   }
   STUDY.run = null;
 }
-const newRun = () => Object.assign({s: Date.now(), sub: STUDY.sub || '공부'}, STUDY.mode === 'act' ? {k: 'act'} : {});
-$('#stGo').onclick = () => { if (STUDY.run) closeRun(); else STUDY.run = newRun(); saveAll(); render(); };
+const newRun = at => Object.assign({s: at || Date.now(), sub: STUDY.sub || '공부'}, STUDY.mode === 'act' ? {k: 'act'} : {});
+/* 노트북 글로리아 웹과 타이머를 같이 쓴다 (2026-12-01): 시작·멈춤·과목 전환을 누른 시각(runAt)을 올리고, 더 나중에 누른 쪽을 따른다 */
+function markRun(now){ STUDY.runAt = now; queue('studyrun', 'run', {run: STUDY.run, runAt: now}); }
+function switchRun(){ if (!STUDY.run) return; const now = Date.now(); closeRun(now); STUDY.run = newRun(now); markRun(now); }
+function applyRun(d){
+  const at = +(d && d.runAt) || 0; if (at <= (STUDY.runAt || 0)) return false;
+  const r = STUDY.run, nr = d.run && d.run.s ? d.run : null;
+  if (r && !(nr && nr.s === r.s)){
+    const t = Math.max(r.s, Math.min(Date.now(), at));
+    if (t - r.s >= 5000 && !STUDY.segs.some(g => g.s === r.s) && !STUDY.del.includes(r.s)){ const seg = Object.assign({s: r.s, e: t, sub: r.sub}, r.k ? {k: r.k} : {}); STUDY.segs.push(seg); queue('study', r.s, seg); }
+  }
+  STUDY.run = nr; STUDY.runAt = at;
+  if (nr){ STUDY.sub = nr.sub || STUDY.sub; STUDY.mode = nr.k === 'act' ? 'act' : 'study'; }
+  const p = OUT['studyrun|run']; if (p && ((p.data && p.data.runAt) || 0) < at) delete OUT['studyrun|run'];
+  saveAll(); return true;
+}
+$('#stGo').onclick = () => { const now = Date.now(); if (STUDY.run) closeRun(now); else STUDY.run = newRun(now); markRun(now); render(); };
 document.addEventListener('click', e => {
   const sb = e.target.closest('button[data-sub]');
-  if (sb){ STUDY.sub = sb.dataset.sub; if (STUDY.run && STUDY.run.sub !== STUDY.sub){ closeRun(); STUDY.run = newRun(); } saveAll(); render(); return; }
+  if (sb){ STUDY.sub = sb.dataset.sub; if (STUDY.run && STUDY.run.sub !== STUDY.sub) switchRun(); saveAll(); render(); return; }
   const mb = e.target.closest('button[data-mode]');
-  if (mb){ STUDY.mode = mb.dataset.mode; if (STUDY.run){ closeRun(); STUDY.run = newRun(); } saveAll(); render(); return; }
+  if (mb){ STUDY.mode = mb.dataset.mode; switchRun(); saveAll(); render(); return; }
   const kb = e.target.closest('button[data-kind]');
   if (kb){ addKind = kb.dataset.kind; $$('[data-kind]').forEach(b => b.setAttribute('aria-pressed', String(b === kb))); return; }
   const db = e.target.closest('button[data-del]');
@@ -445,7 +461,7 @@ document.addEventListener('change', e => {
 $('#stSubIn').addEventListener('keydown', e => {
   if (e.key !== 'Enter' || !e.target.value.trim()) return;
   STUDY.sub = e.target.value.trim(); e.target.value = '';
-  if (STUDY.run){ closeRun(); STUDY.run = newRun(); }
+  switchRun();
   saveAll(); render();
 });
 
@@ -483,7 +499,7 @@ $('#syncBtn').onclick = sync;
 if (!cfg()) show('vSetup'); else show(ui.v === 'vSetup' ? 'vDay' : (ui.v || 'vDay'));
 sync();
 setInterval(() => { if (STUDY.run) paintTimer(); }, 1000);
-setInterval(sync, 60000);
+setInterval(() => { if (!document.hidden) sync(); }, 15000);   /* 화면이 보일 때 15초마다 (노트북 타이머 따라가기) */
 document.addEventListener('visibilitychange', () => { if (!document.hidden){ if (ui.day < calToday() && ui.v === 'vDay') ui.day = calToday(); sync(); render(); } });
 window.addEventListener('online', sync);
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
