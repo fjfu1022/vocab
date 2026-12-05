@@ -85,6 +85,8 @@ a{color:inherit}
 .btn.main{background:var(--b1);color:#fff}
 .btn.no{color:#C0392B}
 .btn.wide{grid-column:1/-1}
+.actions.three{grid-template-columns:.75fr 1fr 1fr}
+.btn:disabled{opacity:.4}
 .hint{font-size:12px;color:var(--ink4);text-align:center;margin-top:10px}
 .done h2{color:var(--b1d);margin:6px 0}
 .big{font-size:40px;font-weight:800;color:var(--b1)}
@@ -164,7 +166,7 @@ function card(){
   if(S.mode==='reveal'){
     const L=i=>d.a[i].length>22?' long':'';S.jd={};
     h+=stemHTML(d,i=>hidden(d,i)?'<span class="bk'+(C(d,i)==='R'?' r':' kn')+L(i)+'" data-i="'+i+'">'+esc(d.a[i])+'</span><span class="jg" data-j="'+i+'" hidden><button data-v="1">알았음</button><button data-v="0">몰랐음</button></span>':'<span class="bk given open'+L(i)+'">'+esc(d.a[i])+'</span>');
-    h+='</div></div><div class="actions"><button class="btn" id="showall">모두 보기</button><button class="btn main" id="nextq">다음 ›</button></div><div class="hint">칸을 누르면 답과 함께 알았음·몰랐음 단추가 나옵니다 · 고른 대로 칸 색이 파랑·빨강으로 바뀌어 저장돼요<br>키보드: 스페이스 모두 보기, Enter 다음</div>';
+    h+='</div></div><div class="actions three">'+PREV()+'<button class="btn" id="showall">모두 보기</button><button class="btn main" id="nextq">다음 ›</button></div><div class="hint">칸을 누르면 답과 함께 알았음·몰랐음 단추가 나옵니다 · 고른 대로 칸 색이 파랑·빨강으로 바뀌어 저장돼요<br>키보드: 스페이스 모두 보기, Enter 다음</div>';
     app.innerHTML=h;
     const openB=b=>{b.classList.add('open');const j=app.querySelector('.jg[data-j="'+b.dataset.i+'"]');if(j)j.hidden=false};
     app.querySelectorAll('.bk:not(.given)').forEach(b=>b.onclick=()=>openB(b));
@@ -177,7 +179,7 @@ function card(){
     document.getElementById('nextq').onclick=()=>{const v=Object.values(S.jd);if(v.length){record(d,!v.includes(false))}next()};
   }else{
     h+=stemHTML(d,i=>{if(!hidden(d,i))return `<span class="bk given open">${esc(d.a[i])}</span>`;if(d.a[i].length>22)return `<textarea class="bl${C(d,i)==='R'?' r':''}" data-i="${i}" rows="${Math.min(4,Math.ceil(d.a[i].length/28))}" autocomplete="off" spellcheck="false"></textarea>`;const w=Math.min(Math.max(d.a[i].length*1.15+2,4),34);return `<input class="bl${C(d,i)==='R'?' r':''}" data-i="${i}" style="width:${w}em" autocomplete="off" autocapitalize="off" spellcheck="false">`});
-    h+=`</div>${chips(d)}<div class="legend"><span><b style="background:#2E8B57"></b>정답</span><span><b style="background:var(--warn)"></b>오타 허용</span><span><b style="background:#C0392B"></b>틀림</span></div></div><div class="actions"><button class="btn" id="skip">답 보기</button><button class="btn main" id="go">채점</button></div><div class="hint">Enter로 다음 칸 · 마지막 칸에서 Enter면 채점, 한 번 더 Enter면 다음 문제</div>`;
+    h+=`</div>${chips(d)}<div class="legend"><span><b style="background:#2E8B57"></b>정답</span><span><b style="background:var(--warn)"></b>오타 허용</span><span><b style="background:#C0392B"></b>틀림</span></div></div><div class="actions three">${PREV()}<button class="btn" id="skip">답 보기</button><button class="btn main" id="go">채점</button></div><div class="hint">Enter로 다음 칸 · 마지막 칸에서 Enter면 채점, 한 번 더 Enter면 다음 문제</div>`;
     app.innerHTML=h;
     const ins=[...app.querySelectorAll('.bl')];
     S.graded=false;
@@ -187,15 +189,20 @@ function card(){
     if(ins[0])setTimeout(()=>ins[0].focus({preventScroll:true}),30);
   }
   bindChips(d);
+  document.getElementById('prevq').onclick=prev;
   document.getElementById('back').onclick=()=>{saveRes();home()};
   window.scrollTo(0,0);
 }
 function record(d,ok){
   const m=mem[d.n]||{cnt:0};m.r=ok?'know':'again';m.at=Date.now();m.cnt=(m.cnt||0)+1;mem[d.n]=m;sv(KM,mem);
   if(ok)S.right++;else S.wrong.push(d.n);
+  S.rec=S.rec||{};S.rec[S.i]=ok;
 }
 function mark(d,ok){record(d,ok);next()}
 function next(){S.i++;card()}
+// 이전 문제로 돌아가기 (2026-12-05 윤상사): 그 문제의 이번 판 점수는 되돌리고 다시 풀게 함
+function PREV(){return '<button class="btn" id="prevq"'+(S.i?'':' disabled')+'>‹ 이전</button>'}
+function prev(){if(!S.i)return;S.i--;const r=S.rec&&S.rec[S.i];if(r!==undefined){if(r)S.right--;else{const k=S.wrong.lastIndexOf(S.q[S.i]);if(k>=0)S.wrong.splice(k,1)}delete S.rec[S.i]}card()}
 // 채점
 const norm=s=>s.normalize('NFC').replace(/①/g,'1').replace(/②/g,'2').replace(/[\s.,!?'"“”‘’`·~\-…:;\[\]<>「」『』()（）]/g,'').toLowerCase();
 function variants(a){
