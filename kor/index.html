@@ -67,6 +67,7 @@ a{color:inherit}
 .bk.r{border-bottom-color:#E59A8E;background:#FCEFEC}
 .bk.open{color:var(--b1);font-weight:700}
 .bk.long{display:block;margin:6px 0;line-height:1.7;padding:6px 10px;min-height:2.2em}textarea.bl{display:block;width:100%!important;margin:6px 0;resize:none;font:inherit;font-size:16px;line-height:1.6}.fix.long{display:block;margin:2px 0 8px;line-height:1.6}
+.jg{display:inline-flex;gap:4px;margin:0 4px;vertical-align:middle}.jg[hidden]{display:none}.jg button{border:0;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700;background:var(--sub);color:var(--ink3);line-height:1.3}.jg button[data-v="1"][aria-pressed=true]{background:var(--b1);color:#fff}.jg button[data-v="0"][aria-pressed=true]{background:#C0392B;color:#fff}.bk.kn{border-bottom-color:var(--b2);background:var(--b5)}
 .chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:12px;font-size:12px;color:var(--ink4)}.chip{border:0;border-radius:999px;padding:6px 12px;font-size:12px;font-weight:700}.chip.r{background:#FCEFEC;color:#C0392B}.chip.b{background:var(--b5);color:var(--b1)}
 .bk.given{color:var(--b2);background:var(--b5);border-bottom-color:var(--b3);cursor:default;font-weight:600}
 .bl{font:inherit;font-size:16px;border:0;border-bottom:2px solid var(--b3);background:var(--b5);border-radius:6px 6px 0 0;padding:2px 6px;margin:0 2px;max-width:100%;color:var(--b1d);outline:none;line-height:1.5}
@@ -161,13 +162,19 @@ function card(){
   <div class="progress"><div class="bar"><i style="width:${pct}%"></i></div><div class="pmeta"><span>${S.mode==='type'?'직접 쓰기':'빈칸 누르기'}</span><span>${S.i+1} / ${S.q.length}</span></div></div></div>
   <div class="qcard"><div class="where">${esc(sec.unit)} · ${esc(sec.name)}${d.src?'<br>'+esc(d.src):''}</div><div class="stem"><span class="qn">${d.n}</span>`;
   if(S.mode==='reveal'){
-    const L=i=>d.a[i].length>22?' long':'';h+=stemHTML(d,i=>hidden(d,i)?`<span class="bk${C(d,i)==='R'?' r':''}${L(i)}" data-i="${i}">${esc(d.a[i])}</span>`:`<span class="bk given open${L(i)}">${esc(d.a[i])}</span>`);
-    h+=`</div>${chips(d)}</div><div class="actions"><button class="btn wide" id="showall">모두 보기 <small style="color:var(--ink4);font-weight:400">(스페이스)</small></button><button class="btn no" id="no">몰랐음</button><button class="btn main" id="yes">알았음</button></div><div class="hint">칸을 누르면 답이 보입니다 · 키보드 1 몰랐음, 2 알았음</div>`;
+    const L=i=>d.a[i].length>22?' long':'';S.jd={};
+    h+=stemHTML(d,i=>hidden(d,i)?'<span class="bk'+(C(d,i)==='R'?' r':' kn')+L(i)+'" data-i="'+i+'">'+esc(d.a[i])+'</span><span class="jg" data-j="'+i+'" hidden><button data-v="1">알았음</button><button data-v="0">몰랐음</button></span>':'<span class="bk given open'+L(i)+'">'+esc(d.a[i])+'</span>');
+    h+='</div></div><div class="actions"><button class="btn" id="showall">모두 보기</button><button class="btn main" id="nextq">다음 ›</button></div><div class="hint">칸을 누르면 답과 함께 알았음·몰랐음 단추가 나옵니다 · 고른 대로 칸 색이 파랑·빨강으로 바뀌어 저장돼요<br>키보드: 스페이스 모두 보기, Enter 다음</div>';
     app.innerHTML=h;
-    app.querySelectorAll('.bk:not(.given)').forEach(b=>b.onclick=()=>b.classList.toggle('open'));
-    document.getElementById('showall').onclick=()=>app.querySelectorAll('.bk').forEach(b=>b.classList.add('open'));
-    document.getElementById('no').onclick=()=>mark(d,false);
-    document.getElementById('yes').onclick=()=>mark(d,true);
+    const openB=b=>{b.classList.add('open');const j=app.querySelector('.jg[data-j="'+b.dataset.i+'"]');if(j)j.hidden=false};
+    app.querySelectorAll('.bk:not(.given)').forEach(b=>b.onclick=()=>openB(b));
+    app.querySelectorAll('.jg button').forEach(btn=>btn.onclick=()=>{const jg=btn.parentNode,i=+jg.dataset.j,v=btn.dataset.v==='1';S.jd[i]=v;
+      jg.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===btn)));
+      const k=d.n+':'+i,nv=v?'B':'R';if(nv===d.c[i])delete ovr[k];else ovr[k]=nv;sv(KC,ovr);
+      const bk=app.querySelector('.bk[data-i="'+i+'"]');bk.classList.toggle('r',!v);bk.classList.toggle('kn',v);
+      const left=[...app.querySelectorAll('.jg')].filter(x=>!(x.dataset.j in S.jd)).length;document.getElementById('nextq').textContent=left?'다음 ›':'다음 › (다 골랐어요)'});
+    document.getElementById('showall').onclick=()=>app.querySelectorAll('.bk:not(.given)').forEach(openB);
+    document.getElementById('nextq').onclick=()=>{const v=Object.values(S.jd);if(v.length){record(d,!v.includes(false))}next()};
   }else{
     h+=stemHTML(d,i=>{if(!hidden(d,i))return `<span class="bk given open">${esc(d.a[i])}</span>`;if(d.a[i].length>22)return `<textarea class="bl${C(d,i)==='R'?' r':''}" data-i="${i}" rows="${Math.min(4,Math.ceil(d.a[i].length/28))}" autocomplete="off" spellcheck="false"></textarea>`;const w=Math.min(Math.max(d.a[i].length*1.15+2,4),34);return `<input class="bl${C(d,i)==='R'?' r':''}" data-i="${i}" style="width:${w}em" autocomplete="off" autocapitalize="off" spellcheck="false">`});
     h+=`</div>${chips(d)}<div class="legend"><span><b style="background:#2E8B57"></b>정답</span><span><b style="background:var(--warn)"></b>오타 허용</span><span><b style="background:#C0392B"></b>틀림</span></div></div><div class="actions"><button class="btn" id="skip">답 보기</button><button class="btn main" id="go">채점</button></div><div class="hint">Enter로 다음 칸 · 마지막 칸에서 Enter면 채점, 한 번 더 Enter면 다음 문제</div>`;
@@ -234,10 +241,10 @@ function finish(){
   const a=document.getElementById('again');if(a)a.onclick=()=>{S={mode:S.mode,q:w,i:0,filter:S.filter,wrong:[],right:0};card()};
 }
 document.addEventListener('keydown',e=>{
-  if(!S||S.mode!=='reveal'||e.target.tagName==='INPUT')return;
-  if(e.key===' '){e.preventDefault();app.querySelectorAll('.bk').forEach(b=>b.classList.add('open'))}
-  else if(e.key==='1'){const b=document.getElementById('no');b&&b.click()}
-  else if(e.key==='2'){const b=document.getElementById('yes');b&&b.click()}
+  if(!S||S.mode!=='reveal'||e.target.tagName==='INPUT'||e.target.tagName==='BUTTON')return;
+  if(e.key===' '){e.preventDefault();const b=document.getElementById('showall');b&&b.click()}
+  else if(e.key==='Enter'){const b=document.getElementById('nextq');b&&b.click()}
+  
 });
 home();
 </script>
