@@ -66,7 +66,9 @@ a{color:inherit}
 .bk{display:inline-block;min-width:3.2em;border-bottom:2px solid var(--b3);background:var(--b5);border-radius:6px 6px 0 0;padding:0 8px;margin:0 2px;line-height:1.6;color:transparent;cursor:pointer;user-select:none;vertical-align:baseline}
 .bk.r{border-bottom-color:#E59A8E;background:#FCEFEC}
 .bk.open{color:var(--b1);font-weight:700}
-.bk.long{display:block;margin:6px 0;line-height:1.7;padding:6px 10px;min-height:2.2em}textarea.bl{display:block;width:100%!important;margin:6px 0;resize:none;font:inherit;font-size:16px;line-height:1.6}.fix.long{display:block;margin:2px 0 8px;line-height:1.6}color:var(--ink4);background:var(--thin);border-bottom-color:var(--line);cursor:default}
+.bk.long{display:block;margin:6px 0;line-height:1.7;padding:6px 10px;min-height:2.2em}textarea.bl{display:block;width:100%!important;margin:6px 0;resize:none;font:inherit;font-size:16px;line-height:1.6}.fix.long{display:block;margin:2px 0 8px;line-height:1.6}
+.chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:12px;font-size:12px;color:var(--ink4)}.chip{border:0;border-radius:999px;padding:6px 12px;font-size:12px;font-weight:700}.chip.r{background:#FCEFEC;color:#C0392B}.chip.b{background:var(--b5);color:var(--b1)}
+.bk.given{color:var(--b2);background:var(--b5);border-bottom-color:var(--b3);cursor:default;font-weight:600}
 .bl{font:inherit;font-size:16px;border:0;border-bottom:2px solid var(--b3);background:var(--b5);border-radius:6px 6px 0 0;padding:2px 6px;margin:0 2px;max-width:100%;color:var(--b1d);outline:none;line-height:1.5}
 .bl:focus{border-bottom-color:var(--b1);background:#fff;box-shadow:0 0 0 2px var(--b4)}
 .bl.r{border-bottom-color:#E59A8E}
@@ -101,31 +103,35 @@ let prefs=Object.assign({secs:SECS.map(s=>s.id),filter:'red',shuffle:false},ld(K
 const app=document.getElementById('app');
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const byN={};DATA.forEach(d=>byN[d.n]=d);
+const KC='kor0-color-v1';let ovr=ld(KC,{});const C=(d,i)=>ovr[d.n+':'+i]||d.c[i];const isRed=d=>d.a.some((_,i)=>C(d,i)==='R');
+function chipTxt(d,i){return (d.a.length>1?(i+1)+'칸 ':'')+(C(d,i)==='R'?'빨강':'파랑')}
+function chips(d){return '<div class="chips"><span>아는 칸은 눌러서 파랑으로</span>'+d.a.map((_,i)=>'<button class="chip '+(C(d,i)==='R'?'r':'b')+'" data-c="'+i+'">'+chipTxt(d,i)+'</button>').join('')+'</div>'}
+function bindChips(d){app.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{const i=+b.dataset.c,k=d.n+':'+i,nv=C(d,i)==='R'?'B':'R';if(nv===d.c[i])delete ovr[k];else ovr[k]=nv;sv(KC,ovr);b.className='chip '+(nv==='R'?'r':'b');b.textContent=chipTxt(d,i);app.querySelectorAll('.bk[data-i="'+i+'"],.bl[data-i="'+i+'"]').forEach(x=>x.classList.toggle('r',nv==='R'))})}
 let S=null; // study state
 
 function pool(){
   const set=new Set(prefs.secs);
-  return DATA.filter(d=>set.has(d.s)).filter(d=>prefs.filter==='red'?d.c.includes('R'):prefs.filter==='again'?(mem[d.n]&&mem[d.n].r==='again'):true);
+  return DATA.filter(d=>set.has(d.s)).filter(d=>prefs.filter==='red'?isRed(d):prefs.filter==='again'?(mem[d.n]&&mem[d.n].r==='again'):true);
 }
-function hidden(d,i){return prefs.filter!=='red'||d.c[i]==='R'}
+function hidden(d,i){return prefs.filter!=='red'||C(d,i)==='R'}
 
 function home(){
   S=null;
   const res=ld(KR,null);
   const p=pool();
   let h=`<div class="home"><a class="back" href="../">‹ 단어장으로</a><h1>국어 0회 (최종)</h1>
-  <div class="sub">공통국어2 3-(1) 매체 · 4-(1)(2) 고전 시가 · 4-(3) 봄·봄<br>빨간 칸 = 학습지에서 몰랐던 것, 회색 칸 = 알았던 것</div>`;
+  <div class="sub">공통국어2 3-(1) 매체 · 4-(1)(2) 고전 시가 · 4-(3) 봄·봄<br>빨간 칸 = 몰랐던 것, 파란 칸 = 아는 것 (문제 화면에서 눌러 빨강을 파랑으로 바꿀 수 있어요)</div>`;
   if(res&&res.q&&res.i<res.q.length) h+=`<button class="resume" id="resume"><span>이어 하기 · ${res.mode==='type'?'직접 쓰기':'빈칸 누르기'} ${res.i+1}/${res.q.length}</span><span>›</span></button>`;
   h+=`<div class="card"><div class="block-head"><span>범위</span><button class="textbtn" id="all">${prefs.secs.length===SECS.length?'모두 해제':'모두 선택'}</button></div><div class="plist">`;
   SECS.forEach(s=>{
-    const ds=DATA.filter(d=>d.s===s.id),red=ds.filter(d=>d.c.includes('R')).length,ag=ds.filter(d=>mem[d.n]&&mem[d.n].r==='again').length,kn=ds.filter(d=>mem[d.n]&&mem[d.n].r==='know').length;
+    const ds=DATA.filter(d=>d.s===s.id),red=ds.filter(d=>isRed(d)).length,ag=ds.filter(d=>mem[d.n]&&mem[d.n].r==='again').length,kn=ds.filter(d=>mem[d.n]&&mem[d.n].r==='know').length;
     const on=prefs.secs.includes(s.id);
     h+=`<button class="prow" aria-pressed="${on}" data-s="${s.id}"><span class="psel"></span><span class="pt"><b>${esc(s.name)}</b><small>${esc(s.unit)} · ${s.from}~${s.to}번</small><div class="pbar"><i style="width:${Math.round(kn/ds.length*100)}%"></i></div></span><span class="pn">${ds.length}문항<br><span class="r">빨강 ${red}</span>${ag?` · 다시 ${ag}`:''}</span></button>`;
   });
   h+=`</div></div><div class="card"><div class="block-head"><span>무엇을 볼까</span></div><div class="seg" id="seg">
   <button data-f="red" aria-pressed="${prefs.filter==='red'}">빨강만</button><button data-f="all" aria-pressed="${prefs.filter==='all'}">전체</button><button data-f="again" aria-pressed="${prefs.filter==='again'}">다시 볼 것</button></div>
   <div class="optrow"><span>순서 섞기</span><label class="switch"><input type="checkbox" id="shuf" ${prefs.shuffle?'checked':''}><i></i></label></div>
-  <div class="count">${p.length}문항 · 가릴 빈칸 ${p.reduce((a,d)=>a+[...d.a].filter((_,i)=>hidden(d,i)).length,0)}개${prefs.filter==='red'?' (빨강만: 검정 칸은 회색으로 보여 줌)':''}</div></div>
+  <div class="count">${p.length}문항 · 가릴 빈칸 ${p.reduce((a,d)=>a+[...d.a].filter((_,i)=>hidden(d,i)).length,0)}개${prefs.filter==='red'?' (빨강만: 파란 칸은 답을 보여 줌)':''}</div></div>
   <div class="modes"><button class="mode primary" data-m="reveal" ${p.length?'':'disabled'}><small>모드 1</small><strong>빈칸 누르기</strong><span>칸을 눌러 답을 보고 알았음·몰랐음 표시</span></button>
   <button class="mode" data-m="type" ${p.length?'':'disabled'}><small>모드 2</small><strong>직접 쓰기</strong><span>빈칸에 답을 쳐서 채점 (오타 조금은 봐줌)</span></button></div></div>`;
   app.innerHTML=h;
@@ -155,16 +161,16 @@ function card(){
   <div class="progress"><div class="bar"><i style="width:${pct}%"></i></div><div class="pmeta"><span>${S.mode==='type'?'직접 쓰기':'빈칸 누르기'}</span><span>${S.i+1} / ${S.q.length}</span></div></div></div>
   <div class="qcard"><div class="where">${esc(sec.unit)} · ${esc(sec.name)}${d.src?'<br>'+esc(d.src):''}</div><div class="stem"><span class="qn">${d.n}</span>`;
   if(S.mode==='reveal'){
-    const L=i=>d.a[i].length>22?' long':'';h+=stemHTML(d,i=>hidden(d,i)?`<span class="bk${d.c[i]==='R'?' r':''}${L(i)}" data-i="${i}">${esc(d.a[i])}</span>`:`<span class="bk given open${L(i)}">${esc(d.a[i])}</span>`);
-    h+=`</div></div><div class="actions"><button class="btn wide" id="showall">모두 보기 <small style="color:var(--ink4);font-weight:400">(스페이스)</small></button><button class="btn no" id="no">몰랐음</button><button class="btn main" id="yes">알았음</button></div><div class="hint">칸을 누르면 답이 보입니다 · 키보드 1 몰랐음, 2 알았음</div>`;
+    const L=i=>d.a[i].length>22?' long':'';h+=stemHTML(d,i=>hidden(d,i)?`<span class="bk${C(d,i)==='R'?' r':''}${L(i)}" data-i="${i}">${esc(d.a[i])}</span>`:`<span class="bk given open${L(i)}">${esc(d.a[i])}</span>`);
+    h+=`</div>${chips(d)}</div><div class="actions"><button class="btn wide" id="showall">모두 보기 <small style="color:var(--ink4);font-weight:400">(스페이스)</small></button><button class="btn no" id="no">몰랐음</button><button class="btn main" id="yes">알았음</button></div><div class="hint">칸을 누르면 답이 보입니다 · 키보드 1 몰랐음, 2 알았음</div>`;
     app.innerHTML=h;
     app.querySelectorAll('.bk:not(.given)').forEach(b=>b.onclick=()=>b.classList.toggle('open'));
     document.getElementById('showall').onclick=()=>app.querySelectorAll('.bk').forEach(b=>b.classList.add('open'));
     document.getElementById('no').onclick=()=>mark(d,false);
     document.getElementById('yes').onclick=()=>mark(d,true);
   }else{
-    h+=stemHTML(d,i=>{if(!hidden(d,i))return `<span class="bk given open">${esc(d.a[i])}</span>`;if(d.a[i].length>22)return `<textarea class="bl${d.c[i]==='R'?' r':''}" data-i="${i}" rows="${Math.min(4,Math.ceil(d.a[i].length/28))}" autocomplete="off" spellcheck="false"></textarea>`;const w=Math.min(Math.max(d.a[i].length*1.15+2,4),34);return `<input class="bl${d.c[i]==='R'?' r':''}" data-i="${i}" style="width:${w}em" autocomplete="off" autocapitalize="off" spellcheck="false">`});
-    h+=`</div><div class="legend"><span><b style="background:#2E8B57"></b>정답</span><span><b style="background:var(--warn)"></b>오타 허용</span><span><b style="background:#C0392B"></b>틀림</span></div></div><div class="actions"><button class="btn" id="skip">답 보기</button><button class="btn main" id="go">채점</button></div><div class="hint">Enter로 다음 칸 · 마지막 칸에서 Enter면 채점, 한 번 더 Enter면 다음 문제</div>`;
+    h+=stemHTML(d,i=>{if(!hidden(d,i))return `<span class="bk given open">${esc(d.a[i])}</span>`;if(d.a[i].length>22)return `<textarea class="bl${C(d,i)==='R'?' r':''}" data-i="${i}" rows="${Math.min(4,Math.ceil(d.a[i].length/28))}" autocomplete="off" spellcheck="false"></textarea>`;const w=Math.min(Math.max(d.a[i].length*1.15+2,4),34);return `<input class="bl${C(d,i)==='R'?' r':''}" data-i="${i}" style="width:${w}em" autocomplete="off" autocapitalize="off" spellcheck="false">`});
+    h+=`</div>${chips(d)}<div class="legend"><span><b style="background:#2E8B57"></b>정답</span><span><b style="background:var(--warn)"></b>오타 허용</span><span><b style="background:#C0392B"></b>틀림</span></div></div><div class="actions"><button class="btn" id="skip">답 보기</button><button class="btn main" id="go">채점</button></div><div class="hint">Enter로 다음 칸 · 마지막 칸에서 Enter면 채점, 한 번 더 Enter면 다음 문제</div>`;
     app.innerHTML=h;
     const ins=[...app.querySelectorAll('.bl')];
     S.graded=false;
@@ -173,6 +179,7 @@ function card(){
     document.getElementById('skip').onclick=()=>{if(!S.graded){grade(d,ins,true)}};
     if(ins[0])setTimeout(()=>ins[0].focus({preventScroll:true}),30);
   }
+  bindChips(d);
   document.getElementById('back').onclick=()=>{saveRes();home()};
   window.scrollTo(0,0);
 }
