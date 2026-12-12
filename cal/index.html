@@ -330,7 +330,7 @@ function dayItems(D){                                     /* D 하루(4시~다�
 }
 const isAct = x => x.k === 'act' || ACT_RE.test(x.sub || '');
 function studyOn(D){                                      /* D 하루의 [공부 ms, 수행 ms] */
-  const a = +new Date(D + 'T04:00:00'), b = a + 864e5; let s = 0, t = 0;
+  const a = +new Date(D + 'T00:00:00'), b = a + 864e5; let s = 0, t = 0;   /* 공부는 자정 기준 (2026-12-12 윤상사) */
   const segs = STUDY.segs.slice();
   if (STUDY.run) segs.push({s: STUDY.run.s, e: Date.now(), sub: STUDY.run.sub, k: STUDY.run.k});
   for (const g of segs){ const x = Math.max(a, g.s), y = Math.min(b, g.e); if (y > x){ if (isAct(g)) t += y - x; else s += y - x; } }
@@ -397,7 +397,7 @@ function drawAdd(){
 
 /* ---------- 공부 타이머 ---------- */
 function paintTimer(){
-  const run = STUDY.run, D = calToday(), [s, t] = studyOn(D);
+  const run = STUDY.run, D = ymd(new Date()), [s, t] = studyOn(D);   /* 오늘 공부 = 자정 기준 */
   const ms = run ? Date.now() - run.s : 0, sec = Math.floor(ms / 1000);
   $('#stClock').textContent = Math.floor(sec / 3600) + ':' + pad(Math.floor(sec / 60) % 60) + ':' + pad(sec % 60);
   $('#stGo').textContent = run ? '멈추기' : '시작';
