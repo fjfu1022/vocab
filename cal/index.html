@@ -336,6 +336,18 @@ function studyOn(D){                                      /* D 하루의 [공부
   for (const g of segs){ const x = Math.max(a, g.s), y = Math.min(b, g.e); if (y > x){ if (isAct(g)) t += y - x; else s += y - x; } }
   return [s, t];
 }
+/* 학원 시간: 달력 「과목 학원」 일정에서 지난 만큼, 공부와 따로 (2026-12-27 윤상사, 노트북 hakOn 과 같은 규칙) */
+const HAK_RE = /^(국어|영어|수학|과학|사회|한국사|정보|화학|물리|생명)\s*학원/;
+function hakMs(D){
+  if (D < '2026-12-27') return 0;
+  const now = (Date.now() - new Date(D + 'T00:00:00')) / 6e4; let t = 0;
+  for (const e of Object.values(SCHED)){
+    if (e.kind === 'todo' || !e.time || !e.end || !HAK_RE.test(e.title || '') || !covers(e, D)) continue;
+    const a = toMin(e.time); let b = toMin(e.end); if (b < a) b += 1440;
+    t += Math.max(0, Math.min(b, now) - a);
+  }
+  return t * 6e4;
+}
 const hm = ms => { const m = Math.round(ms / 6e4); return m < 60 ? m + '분' : Math.floor(m / 60) + '시간 ' + (m % 60 ? m % 60 + '분' : ''); };
 const fmtDay = D => { const d = new Date(D + 'T12:00:00'); return (d.getMonth() + 1) + '월 ' + d.getDate() + '일 ' + WD[d.getDay()] + '요일'; };
 
@@ -368,7 +380,8 @@ function drawDay(){
       <button class="del" data-del="${esc(e.id)}" aria-label="지우기" title="지우기"><svg class="icon"><use href="#i-x"/></svg></button></div>`;
   }).join('') : '<div class="empty">이 날은 일정이 없어. 아래 「추가」에서 넣을 수 있어.</div>';
   const [s, t] = studyOn(D);
-  $('#dayStudy').innerHTML = s || t ? `이날 공부 <b>${hm(s)}</b>${t ? ` · 수행·탐구 <b>${hm(t)}</b>` : ''}` : '';
+  const hk = hakMs(D);
+  $('#dayStudy').innerHTML = s || t || hk ? `이날 공부 <b>${hm(s)}</b>${hk ? ` · 학원 <b>${hm(hk)}</b>` : ''}${t ? ` · 수행·탐구 <b>${hm(t)}</b>` : ''}` : '';
 }
 function drawMonth(){
   const [y, m] = ui.month.split('-').map(Number), first = new Date(y, m - 1, 1), start = new Date(first);
@@ -402,7 +415,7 @@ function paintTimer(){
   $('#stClock').textContent = Math.floor(sec / 3600) + ':' + pad(Math.floor(sec / 60) % 60) + ':' + pad(sec % 60);
   $('#stGo').textContent = run ? '멈추기' : '시작';
   $('#stGo').classList.toggle('on', !!run);
-  $('#stTot').textContent = '오늘 공부 ' + hm(s) + (t ? ' · 수행 ' + hm(t) : '');
+  $('#stTot').textContent = '오늘 공부 ' + hm(s) + (hakMs(D) ? ' · 학원 ' + hm(hakMs(D)) : '') + (t ? ' · 수행 ' + hm(t) : '');
   $$('[data-mode]').forEach(b => b.setAttribute('aria-pressed', String((STUDY.mode || 'study') === b.dataset.mode)));
   const cur = run ? run.sub : STUDY.sub;
   $('#stSubs').innerHTML = STUDY_SUBS.map(n => { const c = subjOf(n);
