@@ -159,6 +159,14 @@ nav.tabs button:hover{color:var(--t2)}
         <div class="list" id="dayList"></div>
         <div class="tot" id="dayStudy"></div>
       </div>
+      <!-- 놀이: 안드로이드 앱(일정앱\android)으로 열었을 때만 보인다 -->
+      <div class="card hidden" id="playCard">
+        <h2>놀이 <span class="sub" id="playDay"></span></h2>
+        <div class="clock" id="playTot"></div>
+        <div class="list" id="playApps" style="margin-top:10px"></div>
+        <p class="note" id="playNote"></p>
+        <button class="ghost hidden" id="playAsk">사용 기록 허용하기</button>
+      </div>
     </section>
 
     <!-- 한 달 -->
@@ -382,7 +390,29 @@ function drawDay(){
   const [s, t] = studyOn(D);
   const hk = hakMs(D);
   $('#dayStudy').innerHTML = s || t || hk ? `이날 공부 <b>${hm(s)}</b>${hk ? ` · 학원 <b>${hm(hk)}</b>` : ''}${t ? ` · 수행·탐구 <b>${hm(t)}</b>` : ''}` : '';
+  drawPlay(D);
 }
+/* 놀이 = 폰 화면 사용 전부 (2026-12-25 윤상사). 기록은 폰 안에만 두고 우편함에 올리지 않는다 */
+const inTimer = (a, b) => STUDY.segs.concat(STUDY.run ? [{s: STUDY.run.s, e: Date.now()}] : []).reduce((t, g) => t + Math.max(0, Math.min(b, g.e) - Math.max(a, g.s)), 0);
+function drawPlay(D){
+  if (!window.Phone) return;
+  $('#playCard').classList.remove('hidden');
+  $('#playDay').textContent = D === calToday() ? '오늘, 폰만' : fmtDay(D) + ', 폰만';
+  const ok = Phone.allowed(), a = +new Date(D + 'T00:00:00'), b = +new Date(addDays(D, 1) + 'T00:00:00');
+  $('#playAsk').classList.toggle('hidden', ok);
+  const p = JSON.parse(Phone.play(a, b)), apps = {}; let tot = 0, lec = 0;
+  for (const [s, e, name, pkg] of p.segs){
+    tot += e - s; apps[name] = (apps[name] || 0) + e - s;
+    if (/chrome|sbrowser/.test(pkg)) lec += inTimer(s, e);
+  }
+  const none = !p.first || b <= p.first || a > Date.now();
+  $('#playTot').textContent = none ? '기록 없음' : hm(tot);
+  $('#playApps').innerHTML = Object.entries(apps).filter(x => x[1] >= 6e4).sort((x, y) => y[1] - x[1]).slice(0, 6)
+    .map(([n, ms]) => `<div class="it"><div class="tt">${esc(n)}</div><div>${hm(ms)}</div></div>`).join('');
+  $('#playNote').textContent = !ok ? '폰 설정에서 사용 기록 접근을 허용해야 잴 수 있어.'
+    : lec >= 6e4 ? `공부 타이머를 켠 채 인터넷을 쓴 시간이 ${hm(lec)} 들어 있어. 인강이면 빼고 ${hm(tot - lec)}이야.` : '';
+}
+$('#playAsk').onclick = () => Phone.ask();
 function drawMonth(){
   const [y, m] = ui.month.split('-').map(Number), first = new Date(y, m - 1, 1), start = new Date(first);
   start.setDate(1 - first.getDay());
