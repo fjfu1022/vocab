@@ -46,7 +46,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon.png">
-<title>Day 37–48 단어 카드</title>
+<title>Day 1–12 단어 카드</title>
 <style>
 :root{
   --desk:#E4E9EE; --card:#FFFFFF; --stack:#D3DBE3; --stack2:#C5CFD9;
@@ -224,488 +224,488 @@ button{font:inherit;color:inherit}
 <body>
 <main id="app"></main>
 <script>
-/* 수능 2000 (2023 개정판) Day 37–48 */
+/* 수능 2000 (2023 개정판) Day 1–12 */
 const RAW = {
-37:`intriguing|아주 흥미로운
-constrict|죄다, 위축시키다
-bundle|묶음, 꾸러미
-enclose|동봉하다, 에워싸다
-insert|삽입하다
-keen|날카로운, 예민한, 간절히 ~하고 싶은
-restrain|억제하다, 구속하다
-aid|돕다, 도움, 조력
-reputation|평판, 명성
-measurement|측정, 측량, 치수
-originate|시작되다, 비롯하다
-flour|밀가루
-manipulate|조종하다, 조작하다
-experiment|실험, 실험하다
-patriot|애국자
-interchange|교환, 교환하다
-intuitive|직관적인, 직관에 의한
-garment|의복
-spontaneous|자발적인, 자연히 일어나는
-vertical|수직의
-testify|검증하다, 증명하다, 증언하다
-mentor|조언자
-vivid|생생한
-pasture|목초지, 목장
-crust|껍질, 지각
-comprehend|이해하다, 포함하다
-plunge|뛰어들다, 던져 넣다
-nasty|더러운, 불쾌한
-appreciate|이해하다, 감상하다, 고맙게 생각하다
-strip|박탈하다, 벗기다
-deed|행위, 업적
-skinny|피골이 상접한, 마른
-grill|석쇠, 석쇠로 굽다, 심문하다
-canal|수로, 운하
-curse|저주, 저주하다
-adverse|거스르는, 반대의, 부정적인
-censorship|검열
-leverage|이용하다, 지레의 작용, 영향력
-appetite|식욕, 욕망, 욕구
-flaw|결점, 흠`,
-38:`outgoing|외향적인
-verbal|말의, 구두의
-liberate|해방하다
-academic|학문적인
-advance|나아가게 하다, 진척시키다, 전진, 증진
-contemplate|숙고하다, 응시하다
-underlying|밑에 놓인, 근본적인
-segregation|인종 차별, 분리
-stem|생기다, 일어나다, 줄기, 대
-irrigation|관개, 물 대기
-consecutive|연속적인, 일관된
-superficial|표면상의, 피상적인
-refuge|피난, 피난처, 위안
-swear|맹세하다, 욕하다
-allergy|알레르기
-norm|규범, 기준, 표준
-endeavor|노력, 노력하다
-erect|세우다, 똑바로 선
-feminine|여성의, 여성스러운
-drowsy|졸리는
-inspect|검사하다, 점검하다
-carriage|마차, 탈 것
-primitive|원시의, 초기의
-compress|압축하다
-steep|가파른, 경사가 급한
-cemetery|공동묘지
-transport|수송하다, 수송
-exaggerate|과장하다, 과장해서 말하다
-random|무작위의, 임의의
-feast|즐겁게 하다, 축제, 잔치
-commemorate|기념하다
-govern|통치하다, 지배하다
-multitask|다중 작업을 하다
-toxic|유독한, 중독의
-stare|응시하다, 노려보다
-chronic|만성적인, 장기간의
-designate|지정하다, 가리키다
-dramatic|연극의, 극적인
-intense|강렬한
-propaganda|선전 활동, 선전`,
-39:`numerous|다수의, 수많은
-shiver|떨림, 떨다
-retarded|발달이 뒤진
-belonging|소유물, 소지품
-improvise|즉흥적으로 하다
-executive|집행의, 경영의, 임원, 경영진
-chaos|혼돈, 무질서
-microscope|현미경
-ongoing|계속되는, 진행 중인
-vulnerable|취약한, 상처 입기 쉬운
-implication|함축, 암시
-alley|오솔길, 골목길
-authentic|진짜의, 진정한
-compel|강요하다, ~하게 만들다
-transition|변천, 과도기
-mobility|이동성, 가동성
-incline|내키게 하다, 기울이다, 경사
-attain|달성하다
-innate|천부적인, 본질적인
-ingenuity|솜씨, 독창력
-upset|마음이 상한, 당황한, 뒤엎다, 전복, 혼란
-stretch|늘이다, 뻗다, 신축성
-seize|붙잡다, 포착하다
-screw|나사, 나사로 고정하다
-shelter|피난하다, 보호하다, 피난처
-province|주, 분야, 영역
-coordinate|조정하다, 동등한
-deficient|부족한, 불완전한
-privilege|특권, 특권을 주다
-preview|미리 보기, 예고편, 시사회
-slogan|선전 문구, 슬로건
-savage|야만적인, 잔인한, 야만인
-throughout|(장소의) 도처에, (시간의) 처음부터 끝까지
-outlaw|금지하다, 법적으로 무효화하다, 무법자
-squeeze|짜내다
-breakthrough|비약적 발전, 돌파, 타개
-consent|동의, 허락, 동의하다
-orphan|고아
-negotiate|협상하다
-nuisance|귀찮은 사람, 성가신 것`,
-40:`recipe|조리법, 비법
-deceive|속이다
-sweep|휩쓸다, 청소하다
-profile|옆모습, 인물 소개
-enterprise|기업, 사업
-successive|연속되는, 상속의
-paradox|역설, 패러독스
-surpass|능가하다
-correlation|상관관계, 상호 관련
-magnitude|거대함
-aesthetics|미학
-earnest|진지한, 진심
-tremble|떨다
-slaughter|도살하다, 도살, 대학살
-surrender|넘겨주다, 포기하다
-philosophy|철학
-deplete|고갈시키다, 격감시키다
-admire|감탄하다, 높이 평가하다
-starvation|아사, 기아, 궁핍
-summon|소집하다, 소환하다
-afford|~할 여유가 있다
-blunt|무뚝뚝한, 퉁명스러운
-sprint|단거리 경주, 전력 질주, 전력 질주하다
-passerby|통행인, 지나가는 사람
-tense|팽팽한, 긴장한, 긴장시키다
-boil|끓다, 삶다
-timber|목재
-collaborate|협력하다
-stance|서 있는 자세, 태도
-blow|불다, 바람에 날리다
-ballot|투표, 투표용지, 투표하다
-resilience|회복력
-acquaintance|아는 사이, 교제
-amplify|확대하다, 증폭시키다
-contradict|부정하다, 반박하다, 모순되다
-burst|터지다, 터뜨리다, 꽉 차다, 파열, 폭발
-cast|내던지다, 보내다, 드리우다
-falsify|잘못을 입증하다, 위조하다
-psychic|초능력이 있는, 초자연적인, 무당, 영매
-paddle|노, 노를 젓다`,
-41:`steer|조종하다, 인도하다
-affection|애정, 감정
-bid|말하다, 명령하다, 입찰
-compost|혼합물, 퇴비
-temperament|기질, 성질
-rent|임대하다, 집세
-shred|갈기갈기 찢다, 째다
-unpredictable|예측할 수 없는
-tribute|감사의 표시, 증정물
-artery|동맥
-inherent|내재하는, 타고난, 고유의
-harass|괴롭히다, 희롱하다
-narrative|이야기, 서술, 이야기의
-assemble|모으다, 조립하다
-spike|대못, 대못을 박다
-sneak|살금살금 움직이다, 몰래 움직이다
-sophisticated|세련된, 정교한
-territory|영토, 영역
-enlightenment|계몽, 개화, 깨달음
-cosmetic|화장품, 미용의
-gracious|상냥한, 우아한
-aspire|열망하다, 동경하다
-obstruct|막다, 방해하다
-patrol|순찰, 순찰병, 순찰하다
-accelerate|가속하다, 촉진하다
-heatstroke|일사병, 열사병
-oval|달걀 모양의, 타원형의, 타원체
-veteran|경험이 많은, 베테랑, 퇴역 군인
-trail|오솔길, 자국
-vocation|직업, 천직
-vegetarian|채식주의자, 채식주의자의, 채식의
-decode|해독하다
-fellow|사나이, 동료, 동료의
-mandate|명령하다, 위임하다, 명령, 위임
-perish|죽다, 소멸하다
-inseparable|불가분의, 떼어 낼 수 없는
-domain|영역, 영토, 분야
-statesman|정치가
-connotation|함축, 내포
-stereotype|인습, 고정 관념`,
-42:`hollow|속이 빈, 오목한, 움푹한 곳
-structural|구조상의, 조직상의
-mortgage|저당, 주택 융자, 대출
-inject|주사하다, 도입하다
-crisis|위기
-painkiller|진통제
-illuminate|밝게 비추다, 계몽하다
-mimic|모방하다, 흉내를 잘 내는, 모조의
-unearth|발굴하다, 발견하다
-wail|울부짖다, 울부짖음
-lessen|줄이다
-stride|성큼성큼 걷다, 성큼성큼 걷기, 진보
-applicant|신청자, 지원자
-disprove|오류를 증명하다, 논박하다
-disturb|방해하다, 어지럽히다
-hemisphere|반구체, 반구
-recur|재발하다
-elastic|탄력 있는, 융통성 있는
-counterpart|상대, 대응하는 것
-stubborn|완고한, 고집이 센
-suicide|자살, 자살하다
-lure|유혹하다, 매력
-indigenous|토착의, 원산의
-morale|사기, 의욕
-examine|검사하다, 진찰하다
-compromise|타협하다, 타협
-yearn|그리워하다, 열망하다
-precaution|조심, 예방 조치
-torture|고문, 고문하다
-entrust|위임하다, 위탁하다
-sway|흔들림, 흔들리다
-religious|종교의, 종교적인
-obligation|의무, 계약, 채무
-pest|해충, 역병, 귀찮은 것
-foremost|주요한, 으뜸가는
-incorporate|법인회사로 만들다, 통합시키다
-regime|정권, 제도
-terminate|끝내다, 종결짓다
-rebel|반역자, 반역을 일으키다
-meanwhile|한편, 그동안에`,
-43:`folklore|민속
-vast|막대한, 광대한
-preliminary|예비의, 임시의, 예선
-theft|도둑질, 도루
-proliferation|증식, 급증, 확산
-amend|수정하다, 고치다
-recess|휴식, 휴업, 구석진 곳
-exploit|이용하다, 착취하다, 위업
-autonomy|자치, 자율
-outfit|옷, 장비, 공급하다
-mourn|슬퍼하다, 애도하다
-evoke|일깨우다, 이끌어 내다
-burden|짐, 부담, ~에게 짐을 지우다
-latitude|위도, 위선
-patch|부분, 헝겊 조각, 좁은 땅
-maternal|어머니의, 모계의
-pharmacy|약국, 약학
-marine|해양의, 바다의
-prestigious|명망 있는
-friction|마찰, 의견 충돌
-defend|방어하다, 수비하다
-fraud|사기, 속임, 사기꾼
-easygoing|태평스러운, 안이한
-insomnia|불면증
-intermediate|중간의, 중간물
-shatter|산산이 부서지다, 파편
-paradigm|패러다임, 이론적 틀
-charge|요금을 청구하다, 채우다
-rapid|빠른, 신속한
-premature|조숙한, 조산한
-pollute|오염시키다
-altruism|이타주의
-fiber|섬유
-irony|반어법, 아이러니
-spectator|관객, 구경꾼
-medieval|중세의
-analogy|유추, 유사점
-snatch|잡아채다
-anthropology|인류학
-outline|개요를 말하다, 개요, 윤곽을 보여 주다, 윤곽`,
-44:`equivalent|동등한, 상당하는
-composure|침착, 평정
-incurable|불치의, 구제불능의, 불치환자
-parallel|평행의, 유사한, 평행선, 유사하다
-indulge|탐닉하다, 충족하다, 제멋대로 하게 하다
-meadow|목초지, 초원
-venture|모험, 벤처 기업, 모험하다
-deflect|빗나가다, 빗나가게 하다, 막다
-adorable|귀여운, 사랑스러운
-complacent|만족해하는, 현실에 안주하는
-explicit|명백한, 분명한
-sturdy|견고한, 강건한
-primate|영장류
-patron|후원자, 단골손님, 고객
-endure|참다, 인내하다, 견디다
-manifest|명백하게 하다, 증명하다, 명백한
-imperial|제국의, 황제의
-duration|지속, 지속기간
-populate|거주시키다
-frugal|검소한, 절약하는
-aristocrat|귀족
-rejoice|크게 기뻐하다
-comprise|포함하다, 구성하다
-textile|직물의, 방직의, 직물
-lurk|숨다, 잠복하다
-humanity|인류, 인간성, 인간애
-approximate|~에 가까워지다, 대략의
-revenge|복수, 복수하다
-sarcastic|비꼬는, 풍자적인
-terrain|지형, 지역, 분야, 범위
-toll|사용세, 통행료, 요금으로 징수하다
-warfare|전쟁, 교전 상태
-mortal|죽을 운명의, 치명적인
-spouse|배우자
-crispy|바삭바삭한, 부서지기 쉬운
-statistical|통계적인, 통계(학)상의
-rubbish|쓰레기, 폐기물
-stimulus|자극, 격려
-clumsy|어색한, 서투른
-subsequent|그 후의, ~에 이어 일어나는`,
-45:`relevant|관련이 있는, 적절한
-predator|포식자, 약탈자, 육식동물
-drain|물을 빼내다, 소모시키다
-countless|셀 수 없는, 무수한
-condense|농축하다, 요약하다
-post|붙이다, 우편
-poise|균형을 잡다, 균형, 평정
-disciple|제자, 문하생
-gust|돌풍, 질풍
-collective|집합적인, 집단적인, 집단
-scope|범위, 시야, 조사하다
-compatible|양립할 수 있는, 모순이 없는
-border|가장자리, 국경, 접하다
-frontier|국경, 국경의, 최첨단의
-withhold|억누르다, 억제하다, 보류하다
-verdict|판결, 결정
-stall|마구간, 우리, 핑계, 핑계를 대다
-apparatus|장치, 기구, 조직
-hail|싸락눈, 우박, 우박이 내리다
-outburst|분출, 폭발
-vanity|허영심, 허무함
-firsthand|직접, 바로, 직접의
-obesity|비만, 비대
-dilemma|진퇴양난, 딜레마, 궁지
-render|~이 되게 하다, 주다, 표현하다
-indispensable|필수 불가결한, 없어서는 안 될 것
-outdated|시대에 뒤진, 구식의
-bother|일부러 ~하다, 괴롭히다
-counteract|중화시키다, 약화시키다
-static|정적인, 고정된
-sustain|지탱하다, 유지하다
-posture|태도, 자세
-discourse|담화, 강연
-bribe|뇌물, 뇌물을 주다
-juggle|잘 처리하다, 저글링하다
-perspiration|땀, 노력
-retention|보유, 기억(력)
-outrage|화나게 하다, 분노, 화
-distress|고민, 고통, 괴롭히다
-nursery|육아실, 탁아소, 양성소`,
-46:`encircle|에워싸다, 둘러싸다
-notion|개념, 의견
-disgust|혐오감, 역겹게 하다
-fragment|일부분, 부서진 조각
-oversee|감독하다, 감시하다
-creep|기다, 얽히다, 포복, 서행
-clarify|분명히 하다, 명료하게 하다
-contagious|전염성의, 감염성의
-deterioration|악화, (가치의) 하락
-currency|통화, 통용
-janitor|문지기, 관리인, 잡역부
-blush|얼굴을 붉히다, 부끄러워하다
-intervene|사이에 끼어들다, 개입하다, 방해하다
-nomad|유목민, 방랑자
-cuisine|요리, 요리법
-dare|감히 ~하다
-solvent|용해력이 있는, 지불 능력이 있는, 용제
-cultivate|경작하다, 양성하다, 계발하다
-ascent|상승, 오름
-advocate|옹호자, 지지자, 지지하다
-spur|박차, 자극(제), 박차를 가하다
-discern|식별하다, 분별하다, 인식하다
-scheme|계획, 체계, 계획하다
-weigh|무게를 달다
-publicity|널리 알려짐, 명성, 광고, 선전
-declare|선포하다, 선언하다
-brisk|활발한, 번창하는, 상쾌한
-exile|망명, 망명자, 망명시키다
-whisper|속삭이다, 속삭임
-unanimous|만장일치의, 합의의
-deviation|변경, 일탈
-dissolve|용해하다, 해산하다, 해소하다
-constraint|강제, 압박, 거북스러움
-itch|가려움, 욕구, 가렵다, (~하고 싶어) 못 견디다
-fling|내던지다, 돌진하다
-delude|속이다, 착각하게 하다
-dehydrate|탈수하다, 건조시키다
-underneath|~의 아래에, 밑에
-metabolism|물질대사, 신진대사
-appoint|임명(지명)하다, (시간, 장소)를 정하다`,
-47:`pinch|꼬집다, 집다, 괴롭히다
-punctual|시간을 지키는, 기한을 지키는
-arbitrary|임의적인, 독단적인
-catastrophe|대참사, 큰 재앙
-exert|쓰다, 발휘하다
-aviate|비행하다, 조종하다
-headquarters|본부 (단수 취급)
-rectangular|직사각형의, 직각의
-delegate|파견하다, 사절, 대표
-elect|선출하다
-thorn|가시, 괴로움의 원인
-empathize|공감하다, 감정 이입을 하다
-expertise|전문 지식(기술)
-renovate|새롭게 하다, 수리하다
-wrench|렌치, 비틀기, 비틀다, 빼다
-interval|간격, 틈
-degrade|저하시키다, 강등시키다, 분해하다
-retort|반박, 말대꾸, 반박하다, 말대꾸하다
-shudder|떨다, 몸서리치다
-realm|왕국, 영역
-segment|부문, 부분, 분할하다
-coexist|공존하다
-hospitality|환대, 후한 대접
-estate|소유지, 재산
-displace|옮겨 놓다, 대신하다, 쫓아내다
-cripple|불구로 만들다, 지체 부자유자
-drawback|문제점, 장애
-tactics|방안, 전술
-dread|공포, 무서워하다
-dispute|논쟁, 분쟁, 토의하다
-console|위로하다
-stack|더미 쌓아올림, (도서관의) 서가, 쌓다, 쌓이다
-cynical|냉소적인, 비꼬는
-reprove|꾸짖다, 책망하다
-verify|검증하다, 입증하다
-engross|열중하게 하다
-bulk|크기, 부피, 대부분
-despise|경멸하다
-manuscript|손으로 쓴 것, 필사본, 원고
-flee|달아나다, 도망치다`,
-48:`prehistoric|선사 시대의
-barrel|통, (석유) 1배럴
-predecessor|앞서 있었던 것, 선배, 전임자
-alienate|소외시키다, 멀리하다
-proclaim|선언하다, 증명하다
-subordinate|하급의, 부차적인, 하급자, 경시하다
-furnish|(필요한 것을) 제공하다, 갖추다
-fume|연기, 연기 나다
-staple|주요한, 주요 산물
-dimension|크기, 치수, 규모, 차원
-dispersal|분산, 확산
-eloquent|웅변의, 표현이 풍부한
-innermost|가장 깊숙한, 가장 깊은 부분
-hazardous|위험한, 모험적인
-skull|두개골
-detergent|세제
-brutal|야만적인, 짐승 같은, 잔혹한
-rash|발진, 뾰루지, 무분별한, 성급한
-bypass|우회하다, 우회로
-dispense|나누어 주다, 내놓다
-tact|재치, 기지
-monotonous|단조로운, 지루한
-perpetual|영구의, 끊임없는
-eligible|적격의, 적임자
-legacy|유산
-melancholy|우울한, 우울함
-simplicity|간단, 단순, 소박
-hierarchy|계급(제), 위계
-overload|과부하, 과적, 과중하게 부담시키다, 과적하다
-enact|법제화하다, 제정하다
-burnout|극도의 피로, 쇠진, 연소 종료
-legitimate|타당한, 정당한, 합법의
-shuffle|질질 끌며 걷다, 뒤섞다
-summarize|요약하다
-eject|쫓아내다, 배출하다
-intersection|교차(로), 횡단
-quest|탐색, 탐구
-linear|직선의, 길이의, 1차원의
-landslide|산사태, 압도적인 승리
-plausible|그럴듯한, 말재주 있는`
+1:`provide|제공하다
+develop|개발하다
+cultural|문화의, 문화적인
+inform|알리다, 통지하다
+social|사회의, 사교적인
+improve|향상시키다, 향상하다
+individual|개인, 개인의, 개인적인
+require|필요로 하다, 요구하다
+volunteer|자원봉사, 자원하다
+behave|행동하다
+amount|총액, 총계가 ~이 되다
+relationship|관계
+employ|고용하다
+attitude|태도, 입장
+research|연구, 연구하다
+audience|청중, 관객
+challenge|도전, 난제, 도전하다
+influence|영향, 영향을 미치는 것, 영향을 끼치다
+material|자료, 재료, 물질
+opportunity|기회
+environment|환경
+expense|비용, 지출
+local|지방의, 지역의, 장소의
+involve|포함하다, 관련되다
+stress|스트레스, 강조, 강조하다, 압력을 주다
+therefore|그러므로, 그 결과
+contain|함유하다, 포함하다, 억제하다
+average|평균, 평균의, 평균 ~이다
+ride|타다, 타기, 타고 가기
+encourage|촉구하다, 격려하다
+determine|결정하다, 결심하다
+international|국제의, 국제적인
+consume|소비하다, 먹다
+impress|깊은 인상을 주다, 감동시키다
+object|물체, 목표, 반대하다
+available|이용 가능한, 쓸모 있는
+positive|긍정적인, 확신하는
+recognize|인지하다, 인정하다
+commodity|상품, 물품
+comfort|편안하게 하다, 위로하다, 편안, 위로`,
+2:`emotion|감정
+amaze|놀라게 하다
+reduce|줄이다, 낮추다
+discover|발견하다
+decide|결심하다, 결정하다
+benefit|이익, 이익이 되다
+affect|영향을 미치다, ~인 체 하다
+level|수준, 수평의, 평평하게 하다
+chemistry|화학, 교감
+immediate|즉각적인, 가까이에 있는
+thus|그러므로, 따라서
+proper|적절한, 알맞은
+performance|공연, 성적, 성과
+essence|본질, 정수
+economic|경제의, 경제학의
+cell|세포, 작은 방, 독방
+focus|초점, 초점을 맞추다, 집중하다
+issue|화제, 문제, 발행, 발행하다
+participate|참여하다, 참가하다
+demand|요구하다, 수요
+occur|일어나다, 발생하다
+complex|복잡한, 복합체
+define|정의하다, 한계 짓다, 한정하다
+proud|자랑스러워하는
+aware|인지하는, 알고 있는
+contact|접촉, 접촉하다
+profession|전문직, 직종
+detail|세부적인 것, 상술하다
+approach|접근하다, 접근, 접근법
+career|직업, 경력
+package|꾸러미, 포장, 포장하다
+disappear|사라지다
+novel|소설, 참신한
+secure|안전한, 안전하게 하다
+function|기능, 기능하다
+despite|~에도 불구하고
+background|배경, 배경 지식, 이유
+solution|해결, 해결책, 용액
+generate|일으키다, 발생시키다
+eventually|결국`,
+3:`decrease|줄다, 줄이다, 감소
+recycle|재활용하다
+desire|욕망, 욕구, 바라다
+balance|균형, 은행 잔고, 균형을 이루다
+negative|부정적인
+follow|따라가다, 따르다
+account|은행 계좌, 이야기, 설명, 설명하다
+publish|발표하다, 출판하다
+occasion|경우, 특별한 일
+replace|대체하다
+constant|일정한, 불변의, 상수
+expert|전문가
+term|용어, 기간, 학기
+relieve|경감하다, 안도시키다
+describe|묘사하다, 표현하다
+congratulate|축하하다
+due|만기의, ~하기로 되어 있는
+equipment|장치, 장비
+biology|생물학
+imagine|상상하다
+compose|구성하다, 작곡하다, 작문하다
+genius|천재, 천재성
+reflect|반영하다, 반사하다, 숙고하다
+cause|~의 원인이 되다, 야기하다, 원인
+frequent|빈번한, 자주 가다
+factor|요인, 요소
+extreme|극단의, 극단적인, 극단
+tend|경향이 있다, 돌보다
+politics|정치, 정치학
+insist|주장하다
+extend|연장하다, 넓히다
+lonely|외로운
+habitat|서식지, 주거지
+mental|정신의
+steady|안정된, 한결같은, 꾸준한, 지속적인
+exchange|교환하다, 교환
+active|활동적인, 적극적인
+species|종
+athletic|운동의, 운동 경기의
+dental|치아의`,
+4:`delight|기쁨, 기쁘게 하다
+confident|자신 있는
+gradually|점차, 서서히
+shadow|그림자, 그늘지게 하다
+access|접근, 접근하다
+announce|발표하다, 알리다
+allow|허락하다, 인정하다
+firm|확고한, 단단한, 회사
+vary|바꾸다, 변하다, 다르다
+injure|상처를 입히다, 손상시키다
+permit|허용하다
+response|응답, 반응
+increase|증가하다, 증가, 이자
+electricity|전기
+disabled|장애를 가진, 무능력하게 된
+lack|부족, ~이 부족하다
+possibility|가능성, 가망
+concentrate|집중하다
+emphasize|강조하다
+astronomy|천문학
+flood|홍수, 범람시키다
+fuel|연료, 연료를 가하다
+manufacture|제조하다, 제조, 제품
+movement|움직임, 운동
+capable|할 수 있는, 유능한
+combine|결합시키다, 겸비하다
+gene|유전자
+threat|위협, 협박
+victim|희생, 희생자
+pressure|압력, 압박, 압력을 가하다
+accompany|동반하다, 수반하다
+frustrate|좌절시키다
+construct|건설하다
+launch|발사하다, 시작하다, 출시하다, 발사, 개시, 출시
+commerce|상업, 교역
+entertain|접대하다, 즐겁게 하다
+predict|예언하다, 예측하다
+apologize|사과하다
+sight|시야, 광경, 시력
+quantity|양`,
+5:`conclude|결론짓다, 끝내다
+donate|기부하다
+personality|개성, 성격, 특색
+struggle|싸우다, 노력하다, 투쟁, 노력
+advantage|유리한 점, 이익
+variety|다양, 다양성
+enable|가능하게 하다
+instruction|지시, 제품 사용 설명서, 가르침
+assume|추정하다, 취하다
+attempt|시도하다, 시도
+incredible|믿을 수 없는, 굉장한
+feature|특징, 특징으로 하다
+confuse|혼동하다, 혼란시키다
+electronic|전자의, 전자 공학의
+absorb|흡수하다, 열중시키다
+indicate|가리키다, 나타내다
+analyze|분석하다
+stock|재고품, 저장, 가축, 저장하다, 들여놓다
+resident|거주하는, 거주자
+labor|노동, 노동하다
+remark|의견을 말하다, 의견, ~에 주목하다, 주목
+moral|도덕적인
+embarrassed|당황한
+claim|주장하다, 요구, 주장
+reasonable|논리적인, 분별력이 있는
+interrupt|방해하다, 중단하다
+limit|제한하다, 한정하다, 제한
+creature|생물, 피조물
+heal|치료하다, 낫게 하다
+establish|설립하다, 확립하다, 제정하다
+revolution|혁명, 갑작스러운 변화
+criticize|비난하다, 비평하다
+convince|확신시키다, 납득시키다
+efficient|효율적인, 유능한
+stranger|낯선 사람, 문외한
+tide|조수, 흐름
+obtain|얻다, 획득하다
+assist|도움을 주다
+disaster|재앙, 재난, 재해
+terrific|굉장한, 훌륭한`,
+6:`specific|구체적인, 특정한
+react|반응하다, 반작용하다
+independent|독립적인
+theory|이론
+qualify|자격을 얻다
+consider|숙고하다, 고려하다
+recall|상기하다, 상기
+risk|위험, 위험을 감수하다
+treatment|취급, 대우, 치료
+engage|관여하다, 약속하다, 약혼하다
+motivate|동기를 부여하다
+clue|실마리, 단서
+resource|자원, 지략
+probable|가능한, 개연성이 있는
+depress|우울하게 하다, 의기소침하게 하다
+fascinate|매료시키다, 마음을 빼앗다
+violent|난폭한, 폭력적인
+alarm|놀람, 경보
+edge|가장자리, 날카로움
+deserve|받을 만하다
+route|길, 통로, 항로
+psychology|심리, 심리학
+passion|열정
+import|수입하다, 수입
+purchase|구매하다, 구매
+conscience|양심
+pose|자세를 취하다, 제기하다, 자세
+length|길이
+severe|심한, 엄격한
+decade|10년, 10년간
+occupy|차지하다, 전념하다
+acquire|습득하다
+interact|상호 작용하다
+brief|간단한, 간단한 보고, 간단히 알리다
+observe|관찰하다, 보다, 준수하다
+poetry|시, 운문
+salary|급료, 봉급
+grain|곡물, 낟알
+skip|거르다, 깡충깡충 뛰다
+meaningful|의미 있는, 의미심장한`,
+7:`survival|생존
+comment|논평, 논평하다
+leap|뛰다, 도약하다, 도약
+plain|평범한, 명백한, 평원
+typical|전형적인, 대표적인
+mere|단지 ~에 불과한
+mechanic|기계공, 정비공
+mood|기분, 분위기
+approve|찬성하다, 승인하다
+rural|시골의
+finance|재정, 재무, 금융, 자금을 조달하다
+seek|찾다, 추구하다
+operation|작업, 운영, 수술
+crime|범죄
+awful|끔찍한, 지독한
+series|연속, 시리즈물
+exhausted|고갈된, 기진맥진한
+absolute|완전한, 절대적인
+surround|둘러싸다
+display|전시하다, 나타내다, 전시
+policy|정책, 수단, 방법
+mass|많은 양, 덩어리, 집단, 대중
+committee|위원회
+accurate|정확한
+arrange|정리하다, 준비하다, 각색하다
+facility|시설, 편의, 재능
+consult|상담하다, 참고하다
+refer|언급하다, 위탁하다
+attach|붙이다, 붙다, 첨부하다
+recover|회복하다, 되찾다
+reward|보상, 보답하다
+enormous|엄청난, 거대한
+domestic|국내의, 가정의
+wealth|부, 재산
+elementary|초보의, 기초적인
+gap|격차, 틈
+except|~을 제외하고는, 제외하다
+journey|여행, 여정
+survey|설문 조사, 조사하다, 둘러보다
+downtown|도심, 도심의, 도심지에`,
+8:`previous|앞의, 이전의
+produce|생산하다, 제조하다
+remain|여전히 ~이다, 남다
+entitle|자격을 주다, 제목을 붙이다
+slight|약간의, 경미한
+include|포함하다
+delay|연기하다, 미루다, 지연
+file|서류철, 파일, 파일에 철하다, 제기하다
+ethic|윤리
+instant|즉각의, 즉석의, 순간
+reveal|드러내다, 폭로하다, 출현, 폭로
+suppose|가정하다, 추측하다
+leisure|여가, 자유시간, 한가한
+urban|도시의
+witness|목격자, 증인, 목격하다
+admit|인정하다, 입장을 허락하다
+muscle|근육, 힘, 강제
+device|장치, 고안, 방책
+borrow|빌리다
+owe|빚지고 있다, ~에 돌리다
+intend|(~할) 작정이다, 의도하다
+aspect|관점, 양상, 면
+potential|잠재적인, 잠재력
+award|수여하다, 상
+preserve|보존하다, 보호하다
+spot|지점, 얼룩, 발견하다
+underground|지하의, 비밀의, 지하
+consequence|결과, 중요성
+target|목표, 표적, 목표로 삼다
+spark|불꽃, 불꽃을 일으키다, 촉발하다
+accomplish|이루다, 성취하다
+adopt|채택하다, 입양하다
+unique|독특한, 유일한
+slip|미끄러지다, 실수하다, 종잇조각
+civilization|문명
+row|열, 줄, 배를 젓다
+horizon|수평선, 지평선
+atmosphere|대기, 분위기
+label|꼬리표, 상표, 라벨을 붙이다, ~을 ~이라고 부르다
+decorate|장식하다, ~에게 훈장을 주다`,
+9:`identify|확인하다, 식별하다, 동일시하다
+standard|기준, 표준
+scale|규모, 저울, 비늘
+evident|명백한
+seldom|거의 ~않는
+secretary|비서, 서기관, 장관
+basis|기초, 원리, 기준
+automatic|자동적인, 기계적인
+region|지역
+empower|권한을 주다
+addict|중독시키다, 중독자
+disappoint|실망시키다
+artificial|인공적인, 인조의
+possess|소유하다, ~의 마음을 사로잡다
+rid|제거하다
+realistic|현실적인, 현실주의의
+encounter|만나다, 마주침
+differ|다르다, 의견을 달리하다
+principle|원칙, 원리
+memorize|기억하다, 암기하다
+physics|물리학
+evaluate|평가하다
+tremendous|굉장한, 무시무시한
+application|적용, 신청
+vote|투표, 투표하다
+spread|퍼짐, 확산, 퍼지다
+impact|충격, 영향, 충격을 주다
+cooperate|협력하다
+emit|방출하다
+request|요청, 요청하다
+guarantee|보증, 보증하다
+resist|저항하다
+fulfill|달성하다, 이행하다, 실현하다
+stink|역겹다, 악취를 풍기다, 악취
+grant|승인하다, 수여하다
+rely|의지하다, 믿다
+permanent|영원한, 영구적인
+emergency|비상
+substance|물질, 본질, 실체
+theme|주제, 화제, 논제`,
+10:`hesitate|주저하다, 망설이다
+location|장소, 위치
+restrict|제한하다, 한정하다
+organism|유기체, 생물, 생명체
+interpret|해석하다, 통역하다
+offer|제공하다, 제안하다, 제공, 제안
+distribute|분배하다, 분포시키다
+rainforest|우림
+circumstance|상황, 환경
+resolve|결심하다, 해결하다, 분해하다
+suitable|적절한, 적합한
+curve|곡선, 속임수
+annoy|괴롭히다, 귀찮게 하다
+frighten|겁먹게 하다
+estimate|견적, 평가, 평가하다
+refuse|거절하다
+adventure|모험, 위험에 빠뜨리다
+entrance|입장, 입구, 입학
+persuade|설득하다
+perceive|인지하다, 인식하다
+recite|암송하다
+rub|문질러 닦다, 문지르다
+cabin|오두막집, 객실, 선실
+gear|장비, 맞게 조정하다, 기어
+ray|광선
+release|놓아주다, 방출하다, 석방, 발표하다, 발표
+rank|등급, 지위, 매기다
+symphony|교향곡, 조화
+envy|부러움, 부러워하다
+corporate|회사의, 법인의
+alternative|대안, 대안의
+retire|은퇴하다
+appeal|호소하다, 항의하다, 호소, 항의, 매력
+identical|동일한, 일란성의
+investment|투자
+autograph|서명, 사인, 서명하다
+slave|노예
+harm|손해, 손상, 해치다
+authority|권위, 당국
+innocence|결백, 무죄, 순진`,
+11:`receive|받다
+infant|유아, 유아의, 미발달의
+calculate|계산하다
+charity|자비, 자선 단체, 구호물자
+accept|받아들이다, 인정하다
+depend|의지하다
+whereas|~인 반면에
+broad|넓은, 광범위한, 가득한
+treat|여기다, 대우하다, 처리하다, 치료하다
+ignorant|무식한, 모르는
+pure|순수한
+extinct|멸종된, 꺼진
+household|가정, 가정의
+refund|반환, 환불, 환불하다
+continue|계속하다
+institute|연구소, 협회, 설립하다, 제정하다
+lately|최근에
+ashamed|부끄러워하는
+dense|조밀한, 밀집한
+rescue|구조하다, 구조
+destination|목적지
+expand|확장하다
+compete|경쟁하다
+evolution|진화
+hire|고용하다
+genuine|진짜의, 성실한
+status|상태, 지위, 현상
+military|군대의, 군대
+logic|논리, 논리학
+gravity|중력
+isolate|고립시키다
+commit|저지르다, 전념하다, 맡기다
+sum|총합, 합계, 합계하다
+conserve|보존하다
+concept|개념
+swing|흔들리다, 진동하다, 그네
+sensible|분별 있는, 현명한
+marriage|결혼, 혼인
+reproduce|재생하다, 복제하다, 번식하다
+tone|어조, 말투, 음, 색조, 어떤 어조로 하다`,
+12:`cancel|취소하다
+return|돌아오다, 돌려주다, 귀환, 반납, 수익
+invitation|초대, 초대장
+precise|정확한
+formal|공식적인, 정식의
+apparent|분명한, 명백한
+departure|출발
+visual|시각의
+current|현재의, 해류, 흐름
+agriculture|농업
+leak|새는 곳, 새다, 누설하다
+portion|일부, 부분, 분할하다
+trend|추세, 경향
+particle|입자, 극소량
+rite|의식, 의례
+distinct|별개의, 뚜렷한
+component|구성 요소, 구성하는
+poverty|빈곤, 가난
+sculpture|조각, 조각하다
+descend|내려오다, 물려주다
+universal|보편적인, 우주의
+surface|표면, 수면, 지면
+eager|갈망하는
+legal|법률의, 합법의
+annual|연례의, 1년의, 1년간의
+trap|함정, 덫을 놓다, 막다
+demonstrate|논증하다, 설명하다, 시위하다, 보여주다
+companion|동료, 동반자
+democracy|민주주의, 민주주의국가
+mature|성숙한, 익은, 지불 만기의, 성숙해지다
+brilliant|훌륭한, 명석한
+faith|신념, 믿음
+aim|겨냥하다, 조준
+spare|여분의, 검소한, 용서하다, 남겨주다
+transfer|이동하다, 옮기다, 갈아타다
+oppose|반대하다
+desperate|필사적인, 절망적인
+remote|멀리 떨어진, 희박한, 드문
+offend|기분을 상하게 하다, 저지르다
+awake|깨어 있는, 깨우다, 깨다`
 };
 
 /* ---------- data ---------- */
@@ -802,7 +802,7 @@ function clockBar() {
   return t ? `<div class="clockbar"><span>학습 시간 <strong id="clock-time">${formatTime(t.totalMs)}</strong> <span id="clock-state"></span></span><button type="button" id="clock-toggle" data-act="clock-toggle">${t.manualPause ? '재개' : '일시정지'}</button></div>` : '';
 }
 function timeHistory() {
-  const list = [...(timeLog.active && timeLog.active.totalMs ? [timeLog.active] : []), ...timeLog.sessions].slice(0, 10);
+  const list = [...(timeLog.active && timeLog.active.totalMs ? [timeLog.active] : []), ...timeLog.sessions.filter(t => t.days.every(d => DAYS.includes(d)))].slice(0, 10);
   return `<section class="time-history"><h2>학습 시간 기록</h2>${list.length ? list.map(t => {
     const perWord = Object.entries(t.wordMs || {}).sort((a,b) => b[1]-a[1]).map(([id,ms]) => `<li>${esc(W[id]?.en || id)} · ${formatTime(ms)}</li>`).join('');
     return `<details><summary>${new Date(t.startedAt).toLocaleString('ko-KR')} · ${esc(modeShort(t.mode))} · ${formatTime(t.totalMs)}${t === timeLog.active ? ' (진행 중)' : ''}</summary><p>${esc(dayLabel(t.days))} · 카드별 누적 시간</p><ul>${perWord || '<li>아직 넘긴 카드가 없어요</li>'}</ul></details>`;
@@ -812,7 +812,7 @@ function score(id,now=Date.now(),mode=(S && S.mode)||'card') { const x=memory.by
 function recordMemory(id,known) { const now=Date.now(),mode=S.mode; memory.byMode ||= {}; memory.byMode[mode] ||= {}; memory.events ||= {}; memory.events[mode] ||= {}; const old=memory.byMode[mode][id], gap=old?Math.max(0,(now-old.at)/86400000):1; const streak=old&&old.known===known?Math.min(5,old.streak+1):1; const scale=old?Math.min(1,.15+gap/2):1; const stability=known?Math.min(20,(old?.stability||0)+(gap>=1?1+Math.min(gap/7,3):.1)):Math.max(0,(old?.stability||0)*.6); const value=Math.max(-100,Math.min(100,score(id,now,mode)+(known?(10+streak*4)*Math.max(.6,scale):-(5+streak*2)*scale))); memory.byMode[mode][id]={value,at:now,known,streak,stability}; (memory.events[mode][id] ||= []).push({at:now,value}); memory.recent=[id,...memory.recent.filter(x=>x!==id)].slice(0,20); saveMemory(); }
 function startCustom(mode, days) { days=(days||prefs.days).filter(d=>DAYS.includes(d)).sort((a,b)=>a-b); const pool=days.flatMap(d=>idsForDay(d)); if(!pool.length) return; const now=Date.now(); const low=shuffled(pool).sort((a,b)=>score(a,now,mode)-score(b,now,mode)).slice(0,Math.ceil(pool.length*.3)); const available=low.filter(id=>!memory.recent.includes(id)); const ids=shuffled(available.length?available:low); if(timeLog.active) clockArchive(); S={mode,days:days.slice(),shuffle:true,custom:true,round:1,queue:ids,idx:0,next:[],total:ids.length,firstKnown:0,missed:[],phase:'q',input:'',correct:null,gaveUp:false,hint:false,rk:0,ru:0}; history=[];view='study';animIn=true;clockStart();persist();render(); }
 let prefs = store.get(KEY_P);
-if (!prefs || !Array.isArray(prefs.days)) prefs = { days: [37], shuffle: false };
+if (!prefs || !Array.isArray(prefs.days)) prefs = { days: [1], shuffle: false };
 prefs.days = prefs.days.filter(d => DAYS.includes(d));
 const savePrefs = () => store.set(KEY_P, prefs);
 
@@ -957,7 +957,7 @@ function renderHome() {
   if (saved) savedPos = saved.phase === 'round' ? saved.round + '회차 끝' : saved.round + '회차 ' + Math.min(saved.idx + 1, saved.queue.length) + '/' + saved.queue.length;
   app.innerHTML = `
   <div class="home">
-    <h1><span class="d">Day 37–48</span><span class="t">단어 카드</span></h1>
+    <h1><span class="d">Day 1–12</span><span class="t">단어 카드</span></h1>
     <p class="sub">수능 2000 (2023 개정판), 하루 40단어씩 480단어</p>
     <a class="mode primary" href="kor/" style="text-decoration:none;display:block;margin:0 0 16px"><strong>국어 0회 (최종) 암기</strong><span>공통국어2 매체, 고전 시가, 봄·봄 학습지 233문항. 빈칸 누르기와 직접 쓰기, 몰랐던 빨간 칸만 골라 볼 수 있어요.</span></a>
     ${saved ? `<div class="resume">
