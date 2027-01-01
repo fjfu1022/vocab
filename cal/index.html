@@ -392,7 +392,7 @@ function drawDay(){
   $('#dayStudy').innerHTML = s || t || hk ? `이날 공부 <b>${hm(s)}</b>${hk ? ` · 학원 <b>${hm(hk)}</b>` : ''}${t ? ` · 수행·탐구 <b>${hm(t)}</b>` : ''}` : '';
   drawPlay(D);
 }
-/* 놀이 = 폰 화면 사용 전부 (2026-12-25 윤상사). 기록은 폰 안에만 두고 우편함에 올리지 않는다 */
+/* 놀이 = 폰 화면 사용에서 카톡만 뺀 것 (2027-01-01 윤상사). 기록은 폰 안에만 두고 우편함에 올리지 않는다 */
 const inTimer = (a, b) => STUDY.segs.concat(STUDY.run ? [{s: STUDY.run.s, e: Date.now()}] : []).reduce((t, g) => t + Math.max(0, Math.min(b, g.e) - Math.max(a, g.s)), 0);
 function drawPlay(D){
   if (!window.Phone) return;
@@ -402,7 +402,9 @@ function drawPlay(D){
   $('#playAsk').classList.toggle('hidden', ok);
   const p = JSON.parse(Phone.play(a, b)), apps = {}; let tot = 0, lec = 0;
   for (const [s, e, name, pkg] of p.segs){
-    tot += e - s; apps[name] = (apps[name] || 0) + e - s;
+    const talk = pkg === 'com.kakao.talk', n = talk ? name + ' (놀이에서 뺌)' : name;
+    if (!talk) tot += e - s;
+    apps[n] = (apps[n] || 0) + e - s;
     if (/chrome|sbrowser/.test(pkg)) lec += inTimer(s, e);
   }
   const none = !p.first || b <= p.first || a > Date.now();
